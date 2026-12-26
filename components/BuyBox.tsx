@@ -1,0 +1,37 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import AddToBag from "@/components/AddToBag";
+import { bag, useBag } from "@/lib/bag";
+import { inr } from "@/lib/format";
+import { bySlug } from "@/lib/products";
+import { shop } from "@/lib/shop";
+
+export default function BuyBox({ slug }: { slug: string }) {
+  const p = bySlug(slug)!;
+  const { qtyOf, subtotal } = useBag();
+  const router = useRouter();
+  const free = subtotal + (qtyOf(slug) ? 0 : p.price) >= shop.freeDeliveryOver;
+
+  return (
+    <div className="mt-6">
+      <p className="text-3xl font-semibold tabular-nums">
+        {inr(p.price)} <span className="text-lg font-normal text-stone">for {p.size}</span>
+      </p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <AddToBag product={p} />
+        <button
+          type="button"
+          className="btn btn-line"
+          onClick={() => {
+            if (!qtyOf(slug)) bag.add(slug);
+            router.push("/checkout");
+          }}
+        >
+          Buy now
+        </button>
+      </div>
+      <p className="mt-4 text-[0.9375rem] text-stone">{free ? "Delivery is free with this in your bag." : `Delivery ${inr(shop.deliveryFee)}, or free over ${inr(shop.freeDeliveryOver)}.`} Pay by UPI, card or cash.</p>
+    </div>
+  );
+}

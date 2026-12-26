@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    /* Phones narrower than 393px show the same layout, just a little smaller. */
+    font-size: clamp(87.5%, 4.0712vw, 100%);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    @apply bg-leaf text-paper;
+  }
+  :focus-visible {
+    outline: 2px solid #0f4a36;
+    outline-offset: 3px;
+  }
+  .on-leaf :focus-visible {
+    outline-color: #fafaf8;
+  }
+  input,
+  select {
+    font-size: max(16px, 1rem); /* stops iOS zooming into fields */
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-10 lg:px-16;
+  }
+  .btn {
+    @apply inline-flex min-h-12 select-none items-center justify-center gap-2 rounded-full px-6 text-[0.9375rem] font-semibold transition-[background-color,transform,border-color] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-leaf {
+    @apply bg-leaf text-paper hover:bg-leaf-deep;
+  }
+  .btn-line {
+    @apply border border-ink/20 text-ink hover:border-ink;
+  }
+  .link {
+    @apply underline decoration-ink/25 underline-offset-4 transition-colors hover:decoration-ink;
+  }
+  .h2 {
+    @apply text-balance font-display text-[2.25rem] leading-[1.08] tracking-[-0.015em] sm:text-5xl lg:text-[3.5rem];
+  }
+}
+
+/* The gold-foil tree, used as a mask so it can take any colour. */
+.emblem {
+  background: currentColor;
+  mask: url("/brand/emblem.png") center / contain no-repeat;
+  -webkit-mask: url("/brand/emblem.png") center / contain no-repeat;
+}
+
+/* Soft contact shadow, so cut-out products stand on something. */
+.standing::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 125%;
+  height: 0.9rem;
+  transform: translate(-50%, 48%);
+  background: radial-gradient(closest-side, rgba(22, 32, 27, 0.34), rgba(22, 32, 27, 0));
+  z-index: -1;
+}
+
+/* ───────── The measure: the marked strip on the juice bottle, laid flat ───────── */
+.measure {
+  position: relative;
+  height: 1.125rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e6e9e3;
+}
+.measure > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(180deg, #ff9a3c, #f07a13 45%, #d9620a);
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.measure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* a short mark every tenth, a long one at each half */
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(22, 32, 27, 0.32) calc(10% - 1px) 10%) 0 0 / 100% 38% no-repeat,
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(22, 32, 27, 0.4) calc(50% - 1px) 50%, transparent 50%) 0 0 / 100% 66% no-repeat;
+}
+
+/* ───────── Dialogs: the bag and the payment sheet ───────── */
+dialog.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 92dvh;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: #fafaf8;
+  border-radius: 1.75rem 1.75rem 0 0;
+  overflow: hidden;
+  translate: 0 100%;
+  transition: translate 420ms cubic-bezier(0.22, 1, 0.36, 1), overlay 420ms allow-discrete, display 420ms allow-discrete;
+}
+dialog.sheet[open] {
+  translate: 0 0;
+}
+dialog.sheet::backdrop {
+  background: rgba(22, 32, 27, 0);
+  transition: background-color 420ms, overlay 420ms allow-discrete, display 420ms allow-discrete;
+}
+dialog.sheet[open]::backdrop {
+  background: rgba(22, 32, 27, 0.45);
+}
+@starting-style {
+  dialog.sheet[open] {
+    translate: 0 100%;
+  }
+  dialog.sheet[open]::backdrop {
+    background: rgba(22, 32, 27, 0);
+  }
+}
+@media (min-width: 640px) {
+  dialog.sheet.side {
+    inset: 0 0 0 auto;
+    width: 27rem;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 1.75rem 0 0 1.75rem;
+    translate: 100% 0;
+  }
+  dialog.sheet.side[open] {
+    translate: 0 0;
+  }
+  dialog.sheet.middle {
+    inset: 0;
+    margin: auto;
+    width: 25rem;
+    height: fit-content;
+    border-radius: 1.75rem;
+    translate: 0 2rem;
+    opacity: 0;
+    transition: translate 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms, overlay 320ms allow-discrete, display 320ms allow-discrete;
+  }
+  dialog.sheet.middle[open] {
+    translate: 0 0;
+    opacity: 1;
+  }
+  @starting-style {
+    dialog.sheet.side[open] {
+      translate: 100% 0;
+    }
+    dialog.sheet.middle[open] {
+      translate: 0 2rem;
+      opacity: 0;
+    }
+  }
+}
+
+/* ───────── Motion (all of it) ───────── */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+@keyframes disc {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+@keyframes stand {
+  from {
+    transform: translateY(14%) rotate(7deg);
+    opacity: 0;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.3deg);
+  }
+  to {
+    transform: rotate(1.3deg);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-6%) rotate(-4deg);
+  }
+  to {
+    transform: translateY(6%) rotate(4deg);
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(120%);
+  }
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 30;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .still {
+    animation: none !important;
+  }
+}
