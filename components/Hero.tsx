@@ -50,7 +50,7 @@ export default function Hero() {
     <section className="overflow-x-clip">
       <div className="wrap relative grid items-center gap-x-10 pb-12 pt-7 sm:pt-10 lg:grid-cols-2 lg:pb-16 lg:pt-10">
         <div className="relative z-10">
-          <h1 className="font-display text-[12vw] leading-[1] tracking-[-0.025em] text-ink lg:text-[length:min(4.9vw,4.5rem)] lg:leading-[1.05]">
+          <h1 className="font-display text-[length:min(12vw,17svh,5.5rem)] leading-[1] tracking-[-0.025em] text-ink lg:text-[length:min(4.9vw,4.5rem)] lg:leading-[1.05]">
             {[
               ["Rooted", "in Veda."],
               ["Rising", "in you."],
@@ -78,7 +78,7 @@ export default function Hero() {
 
         {/* Stage */}
         <div
-          className="absolute right-[-5vw] top-3 w-[49vw] sm:top-6 lg:static lg:w-auto"
+          className="absolute right-[-5vw] top-3 w-[min(49vw,62svh,27rem)] sm:right-0 sm:top-6 lg:static lg:w-auto"
           onPointerEnter={(e) => e.pointerType === "mouse" && setOver(true)}
           onPointerLeave={() => setOver(false)}
           onFocusCapture={() => setPicked(true)}

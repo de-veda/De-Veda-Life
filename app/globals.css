@@ -4,11 +4,17 @@
 
 @layer base {
   html {
-    /* Phones narrower than 393px show the same layout, just a little smaller. */
-    font-size: clamp(87.5%, 4.0712vw, 100%);
+    font-size: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-tap-highlight-color: transparent;
+  }
+  @media (max-width: 639.98px) {
+    /* Every size on the site follows the screen width on phones: 16px on a 393px
+       phone, 13px at 320, 18px at 440. So all phones show the same picture, scaled. */
+    html {
+      font-size: clamp(81.25%, 4.0712vw, 112.5%);
+    }
   }
   html:has(dialog[open]) {
     overflow: hidden;
