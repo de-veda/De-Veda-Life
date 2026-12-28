@@ -25,3 +25,4 @@ The payment sheet looks and behaves like a real one, but no money moves. Orders,
 address are saved only in the shopper's own browser, so **the shop does not receive them**. Keep the
 "Demo payment" note until a real gateway and an orders database are connected.
 # devedalife
+# De-Veda-Life
