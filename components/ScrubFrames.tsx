@@ -53,12 +53,14 @@ export default function ScrubFrames({ name, className = "" }: { name: string; cl
     const go = () => void (raf ||= requestAnimationFrame(tick));
 
     const load = () => {
-      for (let i = 0; i < COUNT; i++) {
-        const im = new Image();
-        im.onload = go;
-        im.src = `/scrub/${name}/${String(i).padStart(2, "0")}.webp`;
-        frames.push(im);
-      }
+      // every eighth frame first, then the ones between: the film can follow the scroll long before all are here
+      for (const step of [8, 4, 2, 1])
+        for (let i = 0; i < COUNT; i += step) {
+          if (frames[i]) continue;
+          const im = (frames[i] = new Image());
+          im.onload = go;
+          im.src = `/scrub/${name}/${String(i).padStart(2, "0")}.webp`;
+        }
     };
     const io = new IntersectionObserver(
       ([e]) => {

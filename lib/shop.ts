@@ -15,7 +15,8 @@ export const shop = {
   maxQty: 10,
 
   /**
-   * Turn on once orders and payments really reach the shop. It tells Google the products are in stock,
+   * Turn on once orders and payments really reach the shop. While it is off, every + and Buy now button opens the
+   * "Ordering opens soon" pop-up. Turning it on opens the bag and checkout, tells Google the products are in stock,
    * and fills the Merchant Center feed at /merchant-feed.xml.
    */
   ordersLive: false,

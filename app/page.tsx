@@ -20,7 +20,7 @@ export default function Home() {
     <>
       <JsonLd data={[organization(), website()]} />
       {/* the phone hero's first picture, asked for early: it is the largest thing on the first screen */}
-      <link rel="preload" as="image" href="/video/hero-phone-16.jpg" media="(max-width: 639.98px)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/video/hero-phone-16.webp" media="(max-width: 639.98px)" fetchPriority="high" />
       {/* the one heading for both heroes, whose big line is a slogan */}
       <h1 className="sr-only">DÉ VEDA: Ayurvedic juice, shilajit and hair oil</h1>
       {/* phones open on the film, wider screens on the slideshow */}

@@ -18,11 +18,11 @@ const config: Config = {
         alert: "#A63A1B",
       },
       fontFamily: {
-        sans: ["var(--font-figtree)", "system-ui", "sans-serif"],
-        rozha: ["var(--font-rozha)", "Georgia", "serif"], // hero only
-        albert: ["var(--font-albert)", "system-ui", "sans-serif"], // hero only
-        archivo: ["var(--font-archivo)", "system-ui", "sans-serif"], // big bold type on phones
-        display: ["var(--font-marcellus)", "Georgia", "serif"],
+        sans: ["var(--figtree)", "system-ui", "sans-serif"],
+        rozha: ["var(--rozha)", "Georgia", "serif"], // hero only
+        albert: ["var(--albert)", "system-ui", "sans-serif"], // hero only
+        archivo: ["var(--archivo)", "system-ui", "sans-serif"], // big bold type on phones
+        display: ["var(--marcellus)", "Georgia", "serif"],
       },
     },
   },

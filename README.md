@@ -34,6 +34,19 @@ A product's price goes to Google only with `priceConfirmed: true` in `lib/produc
 Merchant Center feed stay off until `ordersLive` is `true`. Never add ratings or reviews to the structured data
 while the reviews on the site are samples.
 
+## Keeping it fast
+
+- **Pictures:** put the original in `public/` as before. `npm run images` (also run by every build) makes the small
+  sizes in `public/i`; commit those too. Vercel's image service is not used, so its free limit never runs out.
+- **Clips:** each one needs three files, `name.mp4`, `name-hevc.mp4` and `name-av1.mp4`, plus a still, `name.webp`
+  (see `components/Sources.tsx`). Give a new clip a new name, because browsers keep the old one for a day or more.
+- **Fonts:** `public/fonts` holds small copies with only basic Latin letters. Other letters come from the full fonts.
+
+## Ordering is closed for now
+
+`ordersLive: false` in `lib/shop.ts` makes every + and Buy now button open an "Ordering opens soon" pop-up. Set it to
+`true` to open the bag and checkout, only once orders really reach you.
+
 ## Payments are a demo
 
 The payment sheet looks and behaves like a real one, but no money moves. Orders, the bag and the last

@@ -38,7 +38,7 @@ export function ProductCard({ p, className = "" }: { p: Product; className?: str
   const scene = SCENE[p.slug];
   return (
     <li className={`flex flex-col group overflow-hidden rounded-[1.25rem] max-sm:rounded-none bg-white shadow-[0_1px_2px_rgba(22,32,27,0.05),0_14px_30px_-22px_rgba(22,32,27,0.35)] ring-1 ring-ink/[0.06] transition-shadow duration-300 hover:shadow-[0_26px_48px_-26px_rgba(15,74,54,0.5)] sm:rounded-[1.75rem] ${className}`}>
-      <Link href={`/products/${p.slug}`} className="flex flex-1 flex-col outline-offset-[-3px]">
+      <Link data-card-link href={`/products/${p.slug}`} className="flex flex-1 flex-col outline-offset-[-3px]">
         <span className="relative isolate block h-[10.75rem] w-full overflow-hidden pb-2.5 pt-2.5 sm:h-[16.5rem] lg:h-[21rem] sm:pb-5 sm:pt-5" style={{ background: `radial-gradient(75% 55% at 50% 42%, rgba(255,255,255,.75), transparent), linear-gradient(${scene.panel})` }}>
           <span className="absolute left-2.5 top-2.5 z-30 rounded-full max-sm:rounded-none bg-white/80 px-2 py-1 text-[0.6875rem] font-medium leading-none text-ink sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-xs">{p.size}</span>
           <span className="relative flex h-full items-end justify-center">

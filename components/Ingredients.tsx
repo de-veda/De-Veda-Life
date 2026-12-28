@@ -31,7 +31,7 @@ export default function Ingredients() {
             <li key={i} aria-hidden={i >= list.length} className={`shrink-0 pr-6 max-sm:pr-3 sm:pr-7 lg:pr-0 ${i >= list.length ? "lg:hidden" : ""}`}>
               <Link href={`/products/${x.slug}`} tabIndex={i >= list.length ? -1 : undefined} className="group block w-[3.625rem] whitespace-nowrap rounded-xl max-sm:w-[5.25rem] max-sm:rounded-none text-center sm:w-[4.5rem] lg:w-28">
                 <span className="relative block aspect-square overflow-hidden rounded-full max-sm:rounded-none">
-                  <Image src={`/ingredients/${x.img}.jpg`} alt="" fill loading="eager" sizes="(min-width: 1024px) 112px, 80px" className="object-cover transition-transform duration-500 ease-out group-hover:scale-110" />
+                  <Image src={`/ingredients/${x.img}.jpg`} alt="" width={128} height={128} loading="eager" fetchPriority="low" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110" />
                 </span>
                 <span className="mt-1.5 block text-[0.6875rem] font-medium max-sm:text-xs sm:text-xs lg:mt-3 lg:text-sm">{x.name}</span>
               </Link>

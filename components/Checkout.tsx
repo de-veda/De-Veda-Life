@@ -8,6 +8,7 @@ import { flushSync } from "react-dom";
 import { ChevronDown } from "lucide-react";
 import PaySheet from "@/components/PaySheet";
 import { bag, openBag, useBag } from "@/lib/bag";
+import { shop } from "@/lib/shop";
 import { inr, items } from "@/lib/format";
 import { useMounted } from "@/lib/mounted";
 import { placeOrder, saveAddress, savedAddress, type Address, type Payment } from "@/lib/orders";
@@ -91,8 +92,8 @@ export default function Checkout() {
   if (!lines.length)
     return (
       <div className="wrap flex min-h-[60svh] flex-col items-start justify-center">
-        <h1 className="h2">Your bag is empty</h1>
-        <p className="mt-4 text-lg text-stone">Add something first, then come back here to pay.</p>
+        <h1 className="h2">{shop.ordersLive ? "Your bag is empty" : "Ordering opens soon"}</h1>
+        <p className="mt-4 text-lg text-stone">{shop.ordersLive ? "Add something first, then come back here to pay." : "You will be able to order right here very soon. Thank you for being early."}</p>
         <Link href="/#range" className="btn btn-leaf mt-8">
           See our products
         </Link>

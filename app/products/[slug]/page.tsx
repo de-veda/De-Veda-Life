@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { notFound } from "next/navigation";
 import BuyBox from "@/components/BuyBox";
 import JsonLd from "@/components/JsonLd";
 import { ProductCard } from "@/components/Range";
 import { bySlug, products } from "@/lib/products";
 import { breadcrumbs, cardFor, pageMeta, productData } from "@/lib/seo";
-import { worlds } from "@/lib/worlds";
+import shots from "@/lib/shots.json";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -25,24 +25,38 @@ export default async function ProductPage({ params }: Params) {
   if (!p) notFound();
   const others = products.filter((x) => x.slug !== p.slug);
   const long = p.contains.length > 4;
+  const alt = `DÉ VEDA ${p.name}, ${p.size}`;
+  const shot = (shots as Record<string, { src: string; blur: string }>)[p.slug]; // the studio picture, for phones
+  const big = getImageProps({ src: p.image.src, alt, fill: true, sizes: "(min-width: 1024px) 360px, 60vw" }).props;
 
   return (
     <>
       <JsonLd data={[productData(p), breadcrumbs([["Products", "/products"], [p.name, `/products/${p.slug}`]])]} />
+      {/* each screen size asks early for its own first picture, and only that one */}
+      {shot && <link rel="preload" as="image" href={shot.src} media="(max-width: 639.98px)" fetchPriority="high" />}
+      <link rel="preload" as="image" imageSrcSet={big.srcSet} imageSizes={big.sizes} media="(min-width: 640px)" fetchPriority="high" />
       <div className="wrap grid gap-x-14 gap-y-8 pt-2 max-sm:gap-y-0 max-sm:pt-0 lg:grid-cols-12 lg:pt-6">
         {/* phones: the studio photo edge to edge, up behind the header; it melts into the black panel below */}
         <div className="relative -mx-5 h-[27rem] overflow-hidden sm:hidden" style={{ background: "radial-gradient(70% 55% at 50% 45%, #F7A04A, #C9560F)" }}>
-          {worlds[p.slug] ? (
-            <Image src={`/hero/${p.slug}.jpg`} alt={`DÉ VEDA ${p.name}, ${p.size}`} fill priority sizes="(max-width: 639px) 165vw, 1px" className="object-cover object-right" />
+          {shot ? (
+            <>
+              {/* its colours are part of the page itself, so something is there from the first moment */}
+              <div aria-hidden className="absolute -inset-6 bg-cover bg-right blur-xl" style={{ backgroundImage: `url(${shot.blur})` }} />
+              <picture>
+                <source media="(min-width: 640px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={shot.src} alt={alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-right" />
+              </picture>
+            </>
           ) : (
-            <Image src={p.image.src} alt={`DÉ VEDA ${p.name}, ${p.size}`} width={p.image.width} height={p.image.height} priority sizes="(max-width: 639px) 30vw, 1px" className="absolute bottom-10 left-1/2 h-[20rem] w-auto -translate-x-1/2" />
+            <Image src={p.image.src} alt={alt} width={p.image.width} height={p.image.height} priority sizes="(max-width: 639px) 30vw, 1px" className="absolute bottom-10 left-1/2 h-[20rem] w-auto -translate-x-1/2" />
           )}
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.5),transparent_24%,transparent_80%,#0B0D0C)]" />
         </div>
         <div className="max-sm:hidden lg:col-span-7">
           <div className="isolate flex h-[25rem] items-end justify-center rounded-[1.25rem] pb-10 pt-8 sm:h-[34rem] sm:rounded-[2rem] lg:h-[40rem] lg:pb-14" style={{ background: p.tint }}>
             <span className="standing relative block" style={{ height: `${Math.max(56, p.height)}%`, aspectRatio: `${p.image.width} / ${p.image.height}` }}>
-              <Image src={p.image.src} alt={`DÉ VEDA ${p.name}, ${p.size}`} fill priority sizes="(min-width: 1024px) 360px, 60vw" className="object-contain" />
+              <Image src={p.image.src} alt={alt} fill sizes="(min-width: 1024px) 360px, 60vw" className="object-contain" />
             </span>
           </div>
         </div>

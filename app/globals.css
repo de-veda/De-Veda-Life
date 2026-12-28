@@ -2,6 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Small copies of the fonts, with only the letters and weights this site uses (public/fonts). app/layout.tsx asks for
+ * them early. Behind each one stands the full font from next/font, fetched only if a letter is missing here.
+ * The rupee signs are tiny, so they are written straight into this file.
+ */
+@font-face {
+  font-family: "DV Archivo";
+  src: url("/fonts/archivo-efe72838.woff2") format("woff2");
+  font-weight: 700 800;
+  font-stretch: 80% 90%;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2212;
+}
+@font-face {
+  font-family: "DV Archivo";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAUkABMAAAAACcwAAATCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoQwGx4cKD9IVkFSYAZgP1NUQVRoJyQANC84EQjKXMsGMIF6ATYCJAMIBCAFhFQHIBuHCBGVoyVTfJnAbZrw6cuCRShC/dHSRrAcgszPNuOEgpowro738PHQ/37/umfOffSBQlxmVAmrrqjWkSSVagJhiPDd41v7ZV52Px2gkOYK0lf4ju9UHQB92iRT574XmdxiTbKby5hndluRCa0qXYhOkQRCEpq8d26j0ATA4NwOpOISecI9z/TixbDx/+/n6n1tatXupIn1pbpS1Nt/E01meMM7bY2QCUU1LtL09J01DpGQoBRss3XY2noIhg0ZEiNEInp8cxEKLMSMIP4kxlGYMheJ+J+EhDgVowVFo6Nv1HjKyE5RovR7eqM2UhDyH3b/Av86/BvT/y0CryL3v5815f8bbmgpnocRDbs8bFMbaMGtQ+t3iCGD5gJ1UNVqUi1UO2Ydril5vVFRlQoFiIzoRvQjfyH+h7laonUTwVNzXvOR+Zyi99H5AJ2PLCopqtSJGkVN9310P7Z4ZskYDPW+w7Wp/nvof2jpTPmFpWscn2tqNHjLspkKV1Qf2piiOrfGCnCOvgD5YKnNKY1+hugKrLWAMtZ84prCxv4w9qHIkyCvBaBeW5RrGxRQssoGqqMqp+rdxt90fK6dcVBnos5rdYHqiia+pOimrd2K9mvd/1o7z3TVnor+tWdi+g8dSG1+GT61c7BvW0254OEyXCFqz4hbSE5IQZu9VNe1aHq1/IE0o25D1caiS6FvNWCFQxxCJp73PIYh4xcCIxZbLI446oQz9DVQK492K1vJ7565Adxxkwlw/8ewELMBkEJgqcCYREHI4V177KOubvKKfFqDnsh7sLEeJT6g3fxL+GnVySeedKznlz9RPt3dVMeaE+L+5eI+yInchOWKEPoKZmuwg7z7ijuuieDuq6+5I4jfV68UC6VdbGG+viJlLAKBEMSgLDek/XwaYMx19ppDUkm6GXdJAhWK6MSN5aSZDJY/YXWz+egQcNqUlGZjIrg/gF/5Q9UJqZY4BeeplxIhRDWTwv7kYfm4JazYeh6HZS3mom2rqho5let649youfXWHlzy6c+Wu/HtHvP6O233cW/t1Aw5/4LePpeuJ7+5PZvXW6t8b3OXbHPvARz9jwh2EkiwsBIbbllTLHbomvx+SHmeHLLGsj9UIW9Svd41jHpOHp+ezhrmcYztm2Bq7ejfkRhnq3WdP5tA0xTjWtVQ5kX1vez78p/NVUi1WOoymkwAMMOYZfUW+mDtGvEvGQfmak0sWjtWqFrN45UwtmFZU63rI0gVKF114zNqrMr6Vjw1a9eoom4VqOvX+j+IBVp5LYtvgXTYQ6f4ey+2B/yRuvI14b1hXAjv73Ow8Qbn05Ug+La5XOmBwRSBYjnWHpnH21+blooDAh6asKmIZoDHWgPDch9imvAyFnu5f3/jxI6F1ui6lrtkSTDmDGAYcRz29R2GAzN2wbkWmosLjRmZl0VGZKd5BthjDLRAb2LE2rOY2IjgbR6HYOVp3NG/2GjMWU0EM42XIVopUm80P3w19mMSJsR9X63Ox9PprDd379fbcWdTyYuyhKaB8Ir7qj9l3y/C0P4Yiami1Y8NZPNZZz9CTxIUu8RJnPDyeJHozrsr9qPFZMIENxM4Zv/D08ldUysGP5VEo0/hk8m9jV5FPFU9BAA=") format("woff2");
+  font-weight: 700 800;
+  font-stretch: 80% 90%;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: "DV Albert";
+  src: url("/fonts/albert-8d5d664f.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2212;
+}
+@font-face {
+  font-family: "DV Albert";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAARMABMAAAAACVwAAAPqAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGnQbHhwoP0hWQVJEBmA/U1RBVIEAJyIANC9WEQjKbMsGMIFOATYCJAMIBCAFhx4HIBsRCAguBpwyi7dKvg+5aepVL6U4khvnI4XB871d/bn3ve6Remah3m8gEzI4gtLNPhGxcjME0IdreqmqInLAMCb5COkDCT9p5ja6DdFQ43MmMRJNzC9GhLv7PE44kYzC5qlmgYVY9nP+//wx41Xxvi7eom0+0olkU1skyCzaRynUedd6VMEHUkZn3v73k/0U15vkTGYmT0oIBuCrZwkwCgLiVAIF5Pan/C6e5u7uHs5wuVe8Gu+/HOwkl7jZx6CACpKYYY4F4UShgklm/meaE3cQtKKoBxwA9n4gQJRy5aRPv8dPCGMBggGKU089+teJSdk6RAD4XCgFHiCjCLI3FCHoDnl/D+aKoGQx5rra6mbZjgO6TScADLa9yDRGaQIwlKye4+UL/v2/9k3MucCFHSI9fGAXQL5q5wGfQRDCKOBxgTp05XzRRsDCRakohzDEwUQD5eIYBBUPAAEEQMLGXzFDep7p6oTbHfmqKBhAxcp24F8OBPcylwFIS78C8n+10Lz3gAMABQzgpSDD1RYfWCwC/gkC43t+e3Y3pCmCxyFaLLgd5p3GBxDEwk44IQ7I10xSXLhyOCWhnFFJS9j7eZJBkGBSGFp/oo3W85SpUhuS95JaO+8VWrdq17a169auVa9t21bdtG3butX5ydK2/Xu5UnbEn8urw+o+NH8qw1LWKvH/pPr/Xmi+7lv1wK7zYw6vdweWxeRvouGoS6+6Pt5pBQDtyFM51WK4aNJWig29Khr0oIYH8kPdCiieyOTXhf7DZXEjzn/2C/rufSPQMxQIUu8D/zHPaqpU7pC2VteJumttQMgDOC9fboZ9u75uXFA6W1p7XfRz6nluSH/suaAoDHz0jOOj+ZyhPF2bevN0nJsk0cs7ALkq9vLrwiYfidhfQ7QC58aNWJWH60EAcecdr/rMENEu38LGvAR41m2/35JPtjZdej+4KAACD+3R3RRZvRYgwKoEZ2hZzZij1GEaCHCd57uiIzYCHMr/FQiFvAQlKY/A0Ck1YKmXNeBQmhlclzrpIiUQlxZgScojcIhLHXBJx4MQYYlDmKzfkKCZK5CkiRpI0cIiSNPAAMjQSgFyxIm+nEcUGAXTUHR3bBSVhHGkonFMtg+q3nKkuvryCYw5qBNMxTqrww/PaByN1DFDMWx3Ds2DGTWbwKGimFWMtmiWwijFHxyJQCwZW3zYvzmWRYJ/W9BSMy200vaIu6CqCmafV2cd/LUXX9YJCpflhOZewM4CZrVQQauRask3ZoPhykq8ewQTJuMwbN7q2IwIMzl7g8MX2s4sK801N59kWJ0e6pn9R8J9y1nsZlY/ktSNNBlAXZBWAAA=") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: "DV Figtree";
+  src: url("/fonts/figtree-eddba2ef.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "DV Marcellus";
+  src: url("/fonts/marcellus-9161d937.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "DV Rozha";
+  src: url("/fonts/rozha-a500b0a7.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+:root {
+  --archivo: "DV Archivo", var(--font-archivo);
+  --albert: "DV Albert", var(--font-albert);
+  --figtree: "DV Figtree", var(--font-figtree);
+  --marcellus: "DV Marcellus", var(--font-marcellus);
+  --rozha: "DV Rozha", var(--font-rozha);
+}
+
 @layer base {
   html {
     font-size: 100%;
@@ -66,8 +131,8 @@
 /* The gold-foil tree, used as a mask so it can take any colour. */
 .emblem {
   background: currentColor;
-  mask: url("/brand/emblem.png") center / contain no-repeat;
-  -webkit-mask: url("/brand/emblem.png") center / contain no-repeat;
+  mask: url("/brand/emblem.webp") center / contain no-repeat;
+  -webkit-mask: url("/brand/emblem.webp") center / contain no-repeat;
 }
 
 /* The header logo: the tree sways from its roots, as if in a light breeze. */
@@ -271,10 +336,10 @@ dialog.sheet[open]::backdrop {
 /* ───────── Phones: every section speaks like the hero ───────── */
 @media (max-width: 639.98px) {
   body {
-    font-family: var(--font-albert), system-ui, sans-serif;
+    font-family: var(--albert), system-ui, sans-serif;
   }
   .shout {
-    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-family: var(--archivo), system-ui, sans-serif;
     font-size: var(--shout, 4rem);
     font-weight: 800;
     font-stretch: 88%;
@@ -284,7 +349,7 @@ dialog.sheet[open]::backdrop {
     text-align: left;
   }
   .bold {
-    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-family: var(--archivo), system-ui, sans-serif;
     font-weight: 700;
     font-stretch: 90%;
     letter-spacing: -0.01em;
@@ -304,7 +369,7 @@ body:has([data-bag-bar]) .foot {
 /* Phones: the shared pieces of the shop pages, in the same voice */
 @media (max-width: 639.98px) {
   .h2 {
-    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-family: var(--archivo), system-ui, sans-serif;
     font-size: 2.875rem;
     font-weight: 800;
     font-stretch: 88%;

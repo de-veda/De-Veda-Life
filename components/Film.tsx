@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import Sources from "@/components/Sources";
 import { products } from "@/lib/products";
 import { worlds } from "@/lib/worlds";
 
-/** Plays only while on screen, and isn't downloaded until it is close. */
+/** Plays only while on screen. Neither the clip nor its still is downloaded until it is close. */
 function Clip({ name, className, paused = false, onTime }: { name: string; className: string; paused?: boolean; onTime?: (t: number) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
@@ -14,7 +15,7 @@ function Clip({ name, className, paused = false, onTime }: { name: string; class
 
   useEffect(() => {
     const el = ref.current!;
-    const a = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "400px" });
+    const a = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "600px" });
     const b = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.15 });
     a.observe(el);
     b.observe(el);
@@ -32,7 +33,9 @@ function Clip({ name, className, paused = false, onTime }: { name: string; class
   }, [near, seen, paused]);
 
   return (
-    <video ref={ref} src={near ? `/video/${name}.mp4` : undefined} poster={`/video/${name}.jpg`} muted loop playsInline preload="none" aria-hidden tabIndex={-1} onTimeUpdate={onTime && ((e) => onTime(e.currentTarget.currentTime))} className={className} />
+    <video ref={ref} poster={near ? `/video/${name}.webp` : undefined} muted loop playsInline preload="none" aria-hidden tabIndex={-1} onTimeUpdate={onTime && ((e) => onTime(e.currentTarget.currentTime))} className={className}>
+      {near && <Sources name={name} />}
+    </video>
   );
 }
 

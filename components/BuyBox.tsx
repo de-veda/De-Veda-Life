@@ -25,7 +25,7 @@ export default function BuyBox({ slug }: { slug: string }) {
           className="btn btn-line max-sm:border-white/80 max-sm:text-white"
           onClick={() => {
             if (!qtyOf(slug)) bag.add(slug);
-            router.push("/checkout");
+            if (shop.ordersLive) router.push("/checkout");
           }}
         >
           Buy now

@@ -17,6 +17,10 @@ const clean = (raw: unknown): Bag => {
 const EMPTY: Bag = {};
 const store = persisted<Bag>("deveda-bag-v1", EMPTY, clean);
 
+/** Until orders are live, adding to the bag shows the "Ordering opens soon" pop-up (components/Soon.tsx) instead. */
+export const SOON = "deveda:soon";
+const soon = (slug = "") => window.dispatchEvent(new CustomEvent(SOON, { detail: slug }));
+
 export const bag = {
   set(slug: string, qty: number) {
     const next = { ...store.get() };
@@ -25,6 +29,7 @@ export const bag = {
     store.set(next);
   },
   add(slug: string, n = 1) {
+    if (!shop.ordersLive) return soon(slug);
     bag.set(slug, (store.get()[slug] ?? 0) + n);
   },
   clear: () => store.set({}),
@@ -38,7 +43,8 @@ export const totals = (lines: Line[]) => {
 };
 
 export function useBag() {
-  const data = useSyncExternalStore(store.subscribe, store.get, store.server);
+  const saved = useSyncExternalStore(store.subscribe, store.get, store.server);
+  const data = shop.ordersLive ? saved : EMPTY; // a bag filled earlier is kept, and comes back when orders open
   const lines: Line[] = Object.entries(data).map(([slug, qty]) => ({ product: bySlug(slug)!, qty }));
   return { lines, qtyOf: (slug: string) => data[slug] ?? 0, ...totals(lines) };
 }
@@ -46,6 +52,7 @@ export function useBag() {
 /** The bag is a <dialog id="bag"> that lives in the layout. */
 const sheet = () => document.getElementById("bag") as HTMLDialogElement | null;
 export const openBag = () => {
+  if (!shop.ordersLive) return soon();
   const d = sheet();
   if (d && !d.open) d.showModal();
 };
