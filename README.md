@@ -26,3 +26,4 @@ address are saved only in the shopper's own browser, so **the shop does not rece
 "Demo payment" note until a real gateway and an orders database are connected.
 # devedalife
 # De-Veda-Life
+# De-Veda-Life
