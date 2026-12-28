@@ -36,7 +36,7 @@ export default function HeroFilm() {
   }, []);
 
   return (
-    <section aria-label="Dé Veda" className="on-leaf relative isolate flex h-[calc(100svh-2.375rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-[#141A1C] text-white sm:hidden">
+    <section aria-label="DÉ VEDA" className="on-leaf relative isolate flex h-[calc(100svh-2.375rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-[#141A1C] text-white sm:hidden">
       <div aria-hidden className="absolute inset-0 -z-20 bg-[url(/video/hero-phone-16.jpg)] bg-cover bg-center" />
       <video ref={film} autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className={`absolute inset-0 -z-20 h-full w-full object-cover ${playing ? "" : "opacity-0"}`}>
         <source src="/video/hero-phone-16.mp4" type="video/mp4" media="(max-width: 639.98px)" />
@@ -46,14 +46,14 @@ export default function HeroFilm() {
       <div aria-hidden className="absolute inset-x-[-20%] bottom-[-8.5rem] -z-10 h-[15rem] bg-[radial-gradient(closest-side_at_32%_50%,rgba(20,110,76,.6),transparent),radial-gradient(closest-side_at_68%_55%,rgba(205,140,40,.48),transparent)] blur-2xl" />
 
       <div className="px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))]">
-        <h1>
+        <p>
           <span className="block font-albert text-[1.0625rem] font-medium">Rooted in Veda.</span>
           <span className="mt-1.5 block font-archivo text-[5rem] font-extrabold uppercase leading-[0.88] tracking-[-0.03em] [font-stretch:88%]">
             Rising
             <br />
             in you.
           </span>
-        </h1>
+        </p>
         <div className="mt-7 grid grid-cols-2 gap-3 font-albert text-[0.9375rem] font-bold">
           <Link href="#range" className="grid h-[3.125rem] place-items-center bg-white text-ink transition-transform active:scale-[0.98]">
             Shop now

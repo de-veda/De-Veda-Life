@@ -10,6 +10,8 @@ export type Product = {
   short: string;
   size: string;
   price: number;
+  /** True once the client has confirmed the price. Only then is it sent to Google. */
+  priceConfirmed?: true;
   /** The printed MRP, if higher than the price: shown crossed out. Leave it out if there is none. */
   mrp?: number;
   image: { src: string; width: number; height: number };
@@ -23,6 +25,8 @@ export type Product = {
   containsNote?: string;
   use: string;
   note?: string;
+  /** What Google shows: a title (up to about 60 letters) and a description (up to about 155). */
+  seo: { title: string; description: string };
   photos: { src: string; alt: string; width: number; height: number }[];
 };
 
@@ -39,6 +43,7 @@ export const products: Product[] = [
     short: "Ashwagandha juice",
     size: "300 ml",
     price: 999, // the MRP, given by the client
+    priceConfirmed: true,
     image: { src: "/products/seabuckthorn-ashwagandha-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBE8D3",
@@ -46,6 +51,7 @@ export const products: Product[] = [
     about: "Seabuckthorn is a small, sour, bright orange berry. Ashwagandha is a root Ayurveda has used for centuries. This juice puts the two in one bottle.",
     contains: ["Seabuckthorn", "Ashwagandha"],
     use: "Shake the bottle, then pour against the marks on its side. The serving size is on the carton.",
+    seo: { title: "Seabuckthorn Ashwagandha Juice, 300 ml | DÉ VEDA", description: "DÉ VEDA Seabuckthorn Ashwagandha Juice: sharp orange seabuckthorn berries with earthy ashwagandha root, in one 300 ml bottle with pouring marks on its side." },
     photos: [
       { src: "/photos/seabuckthorn-splash.jpg", alt: "Seabuckthorn ashwagandha juice bottle with fresh seabuckthorn berries", width: 1200, height: 2125 },
       { src: "/photos/juice-window.jpg", alt: "Seabuckthorn ashwagandha juice bottle beside its gold-lidded carton", width: 1024, height: 1280 },
@@ -65,6 +71,7 @@ export const products: Product[] = [
     about: "Shilajit is a dark resin that seeps from mountain rock. Here it comes as a liquid, with a dropper in the cap.",
     contains: ["Himalayan shilajit"],
     use: "Measure with the dropper in the cap. The serving size is on the carton.",
+    seo: { title: "Shilajit Drops: Liquid Himalayan Shilajit, 30 ml | DÉ VEDA", description: "DÉ VEDA Shilajit Drops: Himalayan shilajit as a liquid, in a 30 ml bottle with a dropper in the cap, so you can measure it yourself." },
     photos: [{ src: "/photos/drops-swirl.jpg", alt: "Shilajit drops bottle with a ribbon of dark shilajit", width: 1200, height: 2125 }],
   },
   {
@@ -81,6 +88,7 @@ export const products: Product[] = [
     about: "The same Himalayan shilajit in a chewy gummy, with nothing to measure. They come in a black and gold box.",
     contains: ["Himalayan shilajit"],
     use: "Two gummies a day, as the card in the box says.",
+    seo: { title: "Shilajit Gummies, Jar of 60 | DÉ VEDA", description: "DÉ VEDA Shilajit Gummies: Himalayan shilajit in a chewy gummy, with nothing to measure. Sixty in the jar. Two a day makes a month." },
     photos: [
       { src: "/photos/gummies-burst.jpg", alt: "Shilajit gummies leaping out of the open jar", width: 1200, height: 2125 },
       { src: "/photos/gummies-box.jpg", alt: "Shilajit gummies jar in its black and gold box", width: 1280, height: 1280 },
@@ -92,6 +100,7 @@ export const products: Product[] = [
     short: "Seabuckthorn juice",
     size: "300 ml",
     price: 899, // the MRP, given by the client
+    priceConfirmed: true,
     image: { src: "/products/seabuckthorn-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBE8D3",
@@ -99,6 +108,7 @@ export const products: Product[] = [
     about: "Seabuckthorn is a small, sour, bright orange berry. This is the plain juice, without ashwagandha or honey.",
     contains: ["Seabuckthorn"],
     use: "Shake the bottle, then pour against the marks on its side. The serving size is on the carton.",
+    seo: { title: "Seabuckthorn Juice, 300 ml | DÉ VEDA", description: "DÉ VEDA Seabuckthorn Juice: sharp, bright orange berries on their own, without ashwagandha or honey. 300 ml bottle with pouring marks on its side." },
     photos: [],
   },
   {
@@ -107,6 +117,7 @@ export const products: Product[] = [
     short: "Seabuckthorn honey juice",
     size: "300 ml",
     price: 939, // the MRP, given by the client
+    priceConfirmed: true,
     image: { src: "/products/seabuckthorn-honey-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBECC8",
@@ -115,6 +126,7 @@ export const products: Product[] = [
     contains: ["Seabuckthorn", "Honey"],
     use: "Shake the bottle, then pour against the marks on its side. The serving size is on the carton.",
     note: "Contains honey, so not for babies under one.",
+    seo: { title: "Seabuckthorn Juice with Honey, 300 ml | DÉ VEDA", description: "DÉ VEDA Seabuckthorn Juice with Honey: sharp orange seabuckthorn berries softened with honey, for a rounder taste. 300 ml bottle." },
     photos: [],
   },
   {
@@ -132,6 +144,7 @@ export const products: Product[] = [
     contains: HAIR_OIL_INGREDIENTS,
     use: "Warm a little between your palms and massage it into the scalp. Leave it in, then wash as usual.",
     note: "For hair and scalp only. Try a drop on your inner arm first if your skin is sensitive.",
+    seo: { title: "Ayurvedic Hair Oil with 30 Ingredients, 100 ml | DÉ VEDA", description: "DÉ VEDA Hair Oil: bhringraj, amla and brahmi in coconut, sesame and castor oils, with twenty-four more Ayurvedic ingredients. No silicones. 100 ml." },
     photos: [
       { src: "/photos/hair-oil-swirl.jpg", alt: "Hair oil bottle wrapped in a ribbon of golden oil", width: 1200, height: 2125 },
       { src: "/photos/hair-oil-box.jpg", alt: "Hair oil with its green and gold box and ingredient card", width: 1599, height: 1066 },

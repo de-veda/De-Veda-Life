@@ -74,10 +74,10 @@ export function ProductCard({ p, className = "" }: { p: Product; className?: str
   );
 }
 
-export default function Range() {
+export default function Range({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
   return (
     <section id="range" className="wrap pb-12 pt-12 lg:pb-16 lg:pt-20">
-      <h2 className="shout mb-5 text-center font-display text-[1.625rem] leading-tight text-leaf max-sm:mb-6 max-sm:text-ink sm:text-[2rem] lg:mb-8 lg:text-[2.375rem]">Our Products</h2>
+      <Heading className="shout mb-5 text-center font-display text-[1.625rem] leading-tight text-leaf max-sm:mb-6 max-sm:text-ink sm:text-[2rem] lg:mb-8 lg:text-[2.375rem]">Our Products</Heading>
       <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
         {products.map((p) => (
           <ProductCard key={p.slug} p={p} />

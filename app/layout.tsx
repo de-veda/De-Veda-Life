@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Menu from "@/components/Menu";
 import ScrollLine from "@/components/ScrollLine";
 import Strip from "@/components/Strip";
+import { SITE } from "@/lib/seo";
 import { shop } from "@/lib/shop";
 
 // Marcellus carries the same flared Roman capitals as the packs; Figtree does the reading.
@@ -18,15 +19,14 @@ const albert = Albert_Sans({ variable: "--font-albert", subsets: ["latin", "lati
 const archivo = Archivo({ variable: "--font-archivo", axes: ["wdth"], subsets: ["latin", "latin-ext"], display: "swap" }); // the phone hero's big line
 const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin", "latin-ext"], display: "swap" });
 
-const host = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3400");
-const title = "Dé Veda: Ayurvedic juice, shilajit and hair oil";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(host),
-  title: { default: title, template: "%s | Dé Veda" },
+  metadataBase: new URL(SITE),
+  title: { default: "DÉ VEDA", template: "%s | DÉ VEDA" },
   description: shop.description,
-  openGraph: { title, description: shop.description, siteName: shop.name, locale: "en_IN", type: "website" },
-  twitter: { card: "summary_large_image" },
+  applicationName: shop.name,
+  robots: { "max-image-preview": "large", "max-snippet": -1 }, // pages are indexable unless they say otherwise
+  verification: { ...(shop.verify.google && { google: shop.verify.google }), ...(shop.verify.bing && { other: { "msvalidate.01": shop.verify.bing } }) },
 };
 export const viewport: Viewport = { themeColor: "#FAFAF8", viewportFit: "cover" };
 

@@ -25,10 +25,9 @@ const next = (v: View) => show(v, v.i ? 0 : (v.last % (slides.length - 1)) + 1);
 /** A slide's own words. They sit inside the slide, so they are drawn across with its picture. */
 function Words({ slide, main, on }: { slide: (typeof slides)[number]; main: boolean; on: boolean }) {
   const all = slide.slug === "range"; // its picture already carries the name, so phones show it clean
-  const Heading = main ? "h1" : "p"; // the line is the same on every slide: one real heading is enough
   return (
     <div className="wrap absolute inset-0 z-10 flex flex-col justify-center pb-7 pt-3 sm:pb-20 sm:pt-6">
-      <Heading aria-hidden={main ? undefined : true} className={`font-rozha text-[2rem] leading-[1.08] sm:text-[length:clamp(2.25rem,4vw,3.75rem)] ${all ? "max-sm:sr-only" : ""}`}>
+      <p aria-hidden={main ? undefined : true /* the line is the same on every slide */} className={`font-rozha text-[2rem] leading-[1.08] sm:text-[length:clamp(2.25rem,4vw,3.75rem)] ${all ? "max-sm:sr-only" : ""}`}>
         {[
           ["Rooted", "in Veda."],
           ["Rising", "in you."],
@@ -38,7 +37,7 @@ function Words({ slide, main, on }: { slide: (typeof slides)[number]; main: bool
             {b}
           </span>
         ))}
-      </Heading>
+      </p>
       <Link
         href={slide.href}
         tabIndex={on ? undefined : -1}
@@ -85,7 +84,7 @@ export default function Hero() {
 
   return (
     <section
-      aria-label="Dé Veda products"
+      aria-label="DÉ VEDA products"
       className="on-colour relative isolate h-[clamp(17.5rem,43svh,21.5rem)] w-full overflow-hidden font-albert text-cream sm:h-[clamp(21rem,33.33vw,42rem)]"
       onPointerEnter={(e) => e.pointerType === "mouse" && setOver(true)}
       onPointerLeave={() => setOver(false)}

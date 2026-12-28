@@ -7,7 +7,7 @@ const people = [
     role: "CEO and Marketing Head",
     photo: "/people/ravi-suit.webp",
     motto: "Dream big. Begin today.",
-    text: "Ravi leads Dé Veda and carries its name out into the world. The goal is easy to say and hard to do: take something good from the mountains and put it in more hands every day. No waiting for the perfect moment. Show up, do the work, and let it grow.",
+    text: "Ravi leads DÉ VEDA and carries its name out into the world. The goal is easy to say and hard to do: take something good from the mountains and put it in more hands every day. No waiting for the perfect moment. Show up, do the work, and let it grow.",
   },
   {
     name: "Dev Nehra",
@@ -18,7 +18,7 @@ const people = [
   },
 ];
 
-/** The people who run Dé Veda, one full panel each: a round portrait, the name, and a few words to live by. */
+/** The people who run DÉ VEDA, one full panel each: a round portrait, the name, and a few words to live by. */
 export default function People() {
   return (
     <>
