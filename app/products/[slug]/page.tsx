@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import BuyBox from "@/components/BuyBox";
-import { Shelf } from "@/components/Range";
+import { ProductCard } from "@/components/Range";
 import { bySlug, products } from "@/lib/products";
+import { worlds } from "@/lib/worlds";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -13,7 +15,7 @@ export const generateStaticParams = () => products.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = bySlug((await params).slug);
   if (!p) return {};
-  return { title: p.name, description: `${p.line} ${p.size}.`, openGraph: { title: p.name, description: p.line, images: [{ url: p.photos[0].src, width: p.photos[0].width, height: p.photos[0].height }] } };
+  return { title: p.name, description: `${p.line} ${p.size}.`, openGraph: { title: p.name, description: p.line, images: [p.photos[0] ?? p.image].map((x) => ({ url: x.src, width: x.width, height: x.height })) } };
 }
 
 export default async function ProductPage({ params }: Params) {
@@ -24,8 +26,17 @@ export default async function ProductPage({ params }: Params) {
 
   return (
     <>
-      <div className="wrap grid gap-x-14 gap-y-8 pt-2 lg:grid-cols-12 lg:pt-6">
-        <div className="lg:col-span-7">
+      <div className="wrap grid gap-x-14 gap-y-8 pt-2 max-sm:gap-y-0 max-sm:pt-0 lg:grid-cols-12 lg:pt-6">
+        {/* phones: the studio photo edge to edge, up behind the header; it melts into the black panel below */}
+        <div className="relative -mx-5 h-[27rem] overflow-hidden sm:hidden" style={{ background: "radial-gradient(70% 55% at 50% 45%, #F7A04A, #C9560F)" }}>
+          {worlds[p.slug] ? (
+            <Image src={`/hero/${p.slug}.jpg`} alt={p.name} fill priority sizes="(max-width: 639px) 165vw, 1px" className="object-cover object-right" />
+          ) : (
+            <Image src={p.image.src} alt={p.name} width={p.image.width} height={p.image.height} priority sizes="(max-width: 639px) 30vw, 1px" className="absolute bottom-10 left-1/2 h-[20rem] w-auto -translate-x-1/2" />
+          )}
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.5),transparent_24%,transparent_80%,#0B0D0C)]" />
+        </div>
+        <div className="max-sm:hidden lg:col-span-7">
           <div className="isolate flex h-[25rem] items-end justify-center rounded-[1.25rem] pb-10 pt-8 sm:h-[34rem] sm:rounded-[2rem] lg:h-[40rem] lg:pb-14" style={{ background: p.tint }}>
             <span className="standing relative block" style={{ height: `${Math.max(56, p.height)}%`, aspectRatio: `${p.image.width} / ${p.image.height}` }}>
               <Image src={p.image.src} alt={p.name} fill priority sizes="(min-width: 1024px) 360px, 60vw" className="object-contain" />
@@ -35,42 +46,48 @@ export default async function ProductPage({ params }: Params) {
 
         <div className="lg:col-span-5 lg:row-span-2">
           <div className="lg:sticky lg:top-24">
-            <h1 className="text-balance font-display text-[2.25rem] leading-[1.08] tracking-[-0.015em] sm:text-5xl">{p.name}</h1>
-            <p className="mt-3 text-lg leading-snug text-stone">{p.line}</p>
+            <div className="glow band max-sm:!pt-3">
+            <h1 className="shout text-balance font-display text-[2.25rem] leading-[1.08] tracking-[-0.015em] sm:text-5xl" style={{ "--shout": p.name.split(" ").some((w) => w.length > 9) ? "2.875rem" : "3.75rem" } as CSSProperties}>{p.name}</h1>
+            <p className="mt-3 text-lg leading-snug text-stone max-sm:text-white/80">{p.line}</p>
             <BuyBox slug={p.slug} />
-            <dl className="mt-9 divide-y divide-line border-y border-line">
+            </div>
+            <dl className="mt-9 divide-y divide-line border-y border-line max-sm:mt-3 max-sm:border-t-0">
               <div className="py-5">
-                <dt className="font-semibold">About it</dt>
+                <dt className="bold font-semibold max-sm:text-lg">About it</dt>
                 <dd className="mt-1.5 leading-relaxed text-stone">{p.about}</dd>
               </div>
               <div className="py-5">
-                <dt className="font-semibold">{long ? `What's in it (all ${p.contains.length})` : "What's in it"}</dt>
+                <dt className="bold font-semibold max-sm:text-lg">{long ? `What's in it (all ${p.contains.length})` : "What's in it"}</dt>
                 <dd className="mt-1.5 leading-relaxed text-stone">{p.contains.map((x, i) => (i ? x[0].toLowerCase() + x.slice(1) : x)).join(", ").replace(/, himalayan/g, ", Himalayan")}.</dd>
               </div>
               <div className="py-5">
-                <dt className="font-semibold">How to use it</dt>
+                <dt className="bold font-semibold max-sm:text-lg">How to use it</dt>
                 <dd className="mt-1.5 leading-relaxed text-stone">{p.use}</dd>
               </div>
               <div className="py-5">
-                <dt className="font-semibold">Good to know</dt>
+                <dt className="bold font-semibold max-sm:text-lg">Good to know</dt>
                 <dd className="mt-1.5 leading-relaxed text-stone">{p.note ? `${p.note} ` : ""}A wellness product, not a medicine. If you are pregnant, nursing or taking medication, ask your doctor first.</dd>
               </div>
             </dl>
           </div>
         </div>
 
-        <div className={`grid gap-3 sm:gap-5 lg:col-span-7 ${p.photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
+        <div className={`${p.photos.length ? "" : "hidden"} grid gap-3 max-sm:-mx-5 max-sm:mt-8 max-sm:gap-1 sm:gap-5 lg:col-span-7 ${p.photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
           {p.photos.map((x) => (
-            <div key={x.src} className={`relative overflow-hidden rounded-[1.25rem] sm:rounded-[2rem] ${p.photos.length > 1 ? "aspect-[4/5]" : "aspect-[4/5] sm:aspect-[5/4]"}`}>
+            <div key={x.src} className={`relative overflow-hidden rounded-[1.25rem] max-sm:rounded-none sm:rounded-[2rem] ${p.photos.length > 1 ? "aspect-[4/5]" : "aspect-[4/5] sm:aspect-[5/4]"}`}>
               <Image src={x.src} alt={x.alt} fill sizes={p.photos.length > 1 ? "(min-width: 1024px) 28vw, 100vw" : "(min-width: 1024px) 56vw, 100vw"} className="object-cover object-[50%_58%]" />
             </div>
           ))}
         </div>
       </div>
 
-      <section className="wrap pb-24 pt-20 lg:pt-28">
-        <h2 className="mb-8 font-display text-3xl sm:text-4xl lg:mb-2">The rest of the range</h2>
-        <Shelf list={others} className="md:grid-cols-3" />
+      <section className="wrap pb-24 pt-20 max-sm:pb-12 max-sm:pt-12 lg:pt-28">
+        <h2 className="shout mb-8 font-display text-3xl max-sm:mb-6 max-sm:[--shout:2.875rem] sm:text-4xl lg:mb-8">More of our products</h2>
+        <ul className="-mx-5 flex gap-2.5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-5 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+          {others.map((x) => (
+            <ProductCard key={x.slug} p={x} className="w-[46%] shrink-0 sm:w-auto" />
+          ))}
+        </ul>
       </section>
     </>
   );

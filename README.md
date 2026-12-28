@@ -1,7 +1,7 @@
-# Dé Veda
+# Dé Veda, version 2
 
-Online shop for Dé Veda: seabuckthorn ashwagandha juice, shilajit drops, shilajit gummies and hair oil.
-Next.js 15, React 19, Tailwind 3. No database and no keys needed.
+The `DeVeda` shop with a new hero (a full-colour studio set per product, with the ingredient's name
+in Hindi running behind it), and a free-delivery strip on top.
 
 ```bash
 npm install
@@ -13,24 +13,15 @@ npm run dev     # http://localhost:3400
 | What | Where |
 |---|---|
 | **Prices (placeholders for now)**, names, descriptions | `lib/products.ts` |
-| Free-delivery amount, delivery charge, phone, WhatsApp, email, Instagram | `lib/shop.ts` |
-| Questions and answers | `components/Questions.tsx` |
-| Colours | `tailwind.config.ts` |
+| Free-delivery amount (also shown in the top strip), delivery charge, phone, WhatsApp, email, Instagram | `lib/shop.ts` |
+| The four labels (Drink, Drop, Chew, Massage), Hindi words, colours | `lib/worlds.ts` |
+| How long each product stays in the hero | `HOLD` in `components/Hero.tsx` |
 
-Contact details left empty in `lib/shop.ts` are simply not shown.
+The hero pictures are in `public/hero` (see `lib/worlds.ts`). If one changes, its wide version needs to be made again.
 
 ## Payments are a demo
 
-The payment sheet (`components/PaySheet.tsx`) looks and behaves like a real one, but no money moves.
-Orders, the bag and the last address are saved only in the shopper's own browser, so **the shop does not receive them**.
-
-To take real orders later you need a database for orders, a payment gateway (Razorpay, say) with prices
-checked on the server, and an admin page. Until then, keep the "Demo payment" note that shoppers see.
-
-## Pages
-
-- `/` hero, range, juice, shilajit, hair oil, questions
-- `/products/<name>` one page per product
-- `/checkout` address and payment on one page
-- `/order/<id>` and `/orders` for orders placed on this device
+The payment sheet looks and behaves like a real one, but no money moves. Orders, the bag and the last
+address are saved only in the shopper's own browser, so **the shop does not receive them**. Keep the
+"Demo payment" note until a real gateway and an orders database are connected.
 # devedalife

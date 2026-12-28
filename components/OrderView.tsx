@@ -28,16 +28,18 @@ export default function OrderView({ id }: { id: string }) {
   const a = order.address;
   const cod = order.payment.method === "cod";
   return (
-    <div className="wrap pb-24 pt-8 lg:pt-14">
+    <div className="wrap pb-24 pt-8 max-sm:pb-12 max-sm:pt-0 lg:pt-14">
+      <div className="glow band">
       <h1 className="h2 max-w-[18ch]">Thank you, {a.name.split(" ")[0]}. Your order is in.</h1>
-      <p className="mt-4 text-lg text-stone">
-        Order <span className="font-semibold text-ink">{order.id}</span>, placed {when(order.at)}
+      <p className="mt-4 text-lg text-stone max-sm:text-white/80">
+        Order <span className="font-semibold text-ink max-sm:text-white">{order.id}</span>, placed {when(order.at)}
       </p>
+      </div>
 
       <ol aria-label="Progress" className="mt-10 grid grid-cols-4">
         {STEPS.map((s, n) => (
           <li key={s} aria-current={n === 0 ? "step" : undefined} className="relative pr-3">
-            <span aria-hidden className={`block h-1.5 ${n === 0 ? "rounded-l-full bg-leaf" : "bg-line"} ${n === 3 ? "rounded-r-full" : ""}`} />
+            <span aria-hidden className={`block h-1.5 ${n === 0 ? "rounded-l-full max-sm:rounded-none bg-leaf" : "bg-line"} ${n === 3 ? "rounded-r-full max-sm:rounded-none" : ""}`} />
             <span className={`mt-3 block text-sm leading-snug sm:text-base ${n === 0 ? "font-semibold" : "text-stone"}`}>{s}</span>
           </li>
         ))}
@@ -69,7 +71,7 @@ export default function OrderView({ id }: { id: string }) {
               <dt>Delivery</dt>
               <dd className="tabular-nums">{order.delivery ? inr(order.delivery) : "Free"}</dd>
             </div>
-            <div className="flex justify-between text-lg font-semibold">
+            <div className="bold flex justify-between text-lg font-semibold">
               <dt>{cod ? "To pay on delivery" : "Paid"}</dt>
               <dd className="tabular-nums">{inr(order.total)}</dd>
             </div>
@@ -77,7 +79,7 @@ export default function OrderView({ id }: { id: string }) {
         </section>
         <div className="space-y-8 leading-relaxed">
           <section>
-            <h2 className="font-semibold">Going to</h2>
+            <h2 className="bold font-semibold max-sm:text-lg">Going to</h2>
             <address className="mt-1.5 not-italic text-stone">
               {a.name}
               <br />
@@ -89,7 +91,7 @@ export default function OrderView({ id }: { id: string }) {
             </address>
           </section>
           <section>
-            <h2 className="font-semibold">Payment</h2>
+            <h2 className="bold font-semibold max-sm:text-lg">Payment</h2>
             <p className="mt-1.5 text-stone">{cod ? "Cash on delivery" : order.payment.label}</p>
             {order.payment.ref && <p className="text-stone">Reference {order.payment.ref}</p>}
           </section>
@@ -97,7 +99,7 @@ export default function OrderView({ id }: { id: string }) {
       </div>
       <p className="mt-14 max-w-[60ch] text-[0.9375rem] text-stone">This is a demo shop for now, so nothing has been charged and nothing will be shipped.</p>
       <Link href="/#range" className="btn btn-line mt-6">
-        Back to the range
+        Back to our products
       </Link>
     </div>
   );

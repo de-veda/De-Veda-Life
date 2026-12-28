@@ -94,7 +94,7 @@ export default function Checkout() {
         <h1 className="h2">Your bag is empty</h1>
         <p className="mt-4 text-lg text-stone">Add something first, then come back here to pay.</p>
         <Link href="/#range" className="btn btn-leaf mt-8">
-          See the range
+          See our products
         </Link>
       </div>
     );
@@ -111,7 +111,7 @@ export default function Checkout() {
         onChange={(e) => set(k, e.target.value)}
         aria-invalid={!!errors[k]}
         aria-describedby={errors[k] ? `e-${k}` : undefined}
-        className={`mt-1.5 h-[3.25rem] w-full rounded-xl border bg-white px-4 outline-none transition-colors focus:border-leaf focus:ring-1 focus:ring-leaf ${errors[k] ? "border-alert" : "border-ink/25"}`}
+        className={`mt-1.5 h-[3.25rem] w-full rounded-xl max-sm:rounded-none border bg-white px-4 outline-none transition-colors focus:border-leaf focus:ring-1 focus:ring-leaf ${errors[k] ? "border-alert" : "border-ink/25"}`}
         {...props}
       />
       {errors[k] && (
@@ -127,7 +127,7 @@ export default function Checkout() {
       <ul className="space-y-4">
         {lines.map(({ product: p, qty }) => (
           <li key={p.slug} className="flex items-center gap-4">
-            <span className="flex h-16 w-14 shrink-0 items-end justify-center rounded-xl pb-1.5" style={{ background: p.tint }}>
+            <span className="flex h-16 w-14 shrink-0 items-end justify-center rounded-xl max-sm:rounded-none pb-1.5" style={{ background: p.tint }}>
               <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="56px" className="w-auto" style={{ height: `${Math.max(56, p.height * 0.86)}%` }} />
             </span>
             <span className="min-w-0 flex-1">
@@ -149,7 +149,7 @@ export default function Checkout() {
           <dt className="text-stone">Delivery</dt>
           <dd className="tabular-nums">{delivery ? inr(delivery) : "Free"}</dd>
         </div>
-        <div className="flex justify-between pt-1 text-lg font-semibold">
+        <div className="flex justify-between bold pt-1 text-lg font-semibold">
           <dt>Total</dt>
           <dd className="tabular-nums">{inr(total)}</dd>
         </div>
@@ -161,23 +161,25 @@ export default function Checkout() {
   );
 
   return (
-    <div className="wrap grid items-start gap-x-16 pb-10 pt-4 lg:grid-cols-[minmax(0,1fr)_25rem] lg:pb-28 lg:pt-10">
+    <div className="wrap grid items-start gap-x-16 pb-10 pt-4 max-sm:pt-0 lg:grid-cols-[minmax(0,1fr)_25rem] lg:pb-28 lg:pt-10">
       <form ref={form} noValidate onSubmit={submit} className="min-w-0">
+        <div className="glow band">
         <h1 className="h2">Checkout</h1>
 
-        <details className="group mt-6 rounded-2xl bg-shell px-5 lg:hidden">
+        <details className="group mt-6 rounded-2xl max-sm:rounded-none bg-shell px-5 max-sm:bg-white max-sm:text-ink lg:hidden">
           <summary className="flex h-14 cursor-pointer list-none items-center justify-between font-medium [&::-webkit-details-marker]:hidden">
             <span className="flex items-center gap-2">
               {items(count)}
               <ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180" />
             </span>
-            <span className="font-semibold tabular-nums">{inr(total)}</span>
+            <span className="bold font-semibold tabular-nums">{inr(total)}</span>
           </summary>
           <div className="pb-5 pt-2">{summary}</div>
         </details>
+        </div>
 
         <fieldset className="mt-10">
-          <legend className="font-display text-2xl">Where should it go?</legend>
+          <legend className="shout font-display text-2xl max-sm:[--shout:1.75rem]">Where should it go?</legend>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {field("phone", "Mobile number", { type: "tel", inputMode: "tel", autoComplete: "tel", maxLength: 16 })}
             {field("name", "Full name", { autoComplete: "name", maxLength: 60 })}
@@ -196,7 +198,7 @@ export default function Checkout() {
                   onChange={(e) => set("state", e.target.value)}
                   aria-invalid={!!errors.state}
                   aria-describedby={errors.state ? "e-state" : undefined}
-                  className={`h-[3.25rem] w-full appearance-none rounded-xl border bg-white px-4 pr-11 outline-none transition-colors focus:border-leaf focus:ring-1 focus:ring-leaf ${errors.state ? "border-alert" : "border-ink/25"}`}
+                  className={`h-[3.25rem] w-full appearance-none rounded-xl max-sm:rounded-none border bg-white px-4 pr-11 outline-none transition-colors focus:border-leaf focus:ring-1 focus:ring-leaf ${errors.state ? "border-alert" : "border-ink/25"}`}
                 >
                   <option value="">Filled in from your PIN code</option>
                   {STATES.map((s) => (
@@ -217,13 +219,13 @@ export default function Checkout() {
         </fieldset>
 
         <fieldset className="mt-12">
-          <legend className="font-display text-2xl">How will you pay?</legend>
-          <div className="mt-5 overflow-hidden rounded-2xl border border-ink/20 bg-white">
+          <legend className="shout font-display text-2xl max-sm:[--shout:1.75rem]">How will you pay?</legend>
+          <div className="mt-5 overflow-hidden rounded-2xl max-sm:rounded-none border border-ink/20 bg-white">
             {METHODS.map((m, n) => (
               <label key={m.id} className={`flex cursor-pointer items-center gap-4 px-5 py-4 transition-colors has-[:checked]:bg-shell has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-leaf ${n ? "border-t border-ink/10" : ""}`}>
                 <input type="radio" name="method" value={m.id} checked={method === m.id} onChange={() => setMethod(m.id)} className="h-5 w-5 shrink-0 accent-leaf focus-visible:outline-none" />
                 <span>
-                  <span className="block font-semibold">{m.name}</span>
+                  <span className="bold block font-semibold">{m.name}</span>
                   <span className="block text-sm text-stone">{m.note}</span>
                 </span>
               </label>

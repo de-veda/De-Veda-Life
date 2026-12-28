@@ -1,20 +1,7 @@
 /*
  * THE RANGE. Names, sizes and ingredients come from the packs.
- * PRICES ARE PLACEHOLDERS: set the real ones here (₹, whole rupees).
+ * The three juices have real prices. THE OTHER PRICES ARE PLACEHOLDERS: set the real ones here (₹, whole rupees).
  */
-
-export type Prop = {
-  src: string;
-  /** Position and width, in % of the hero stage. */
-  left: number;
-  top: number;
-  width: number;
-  rotate: number;
-  /** Seconds for one float cycle. 0 = lying on the ground beside the product. */
-  float: number;
-  /** Hidden on phones, to keep the small stage uncluttered. */
-  wideOnly?: boolean;
-};
 
 export type Product = {
   slug: string;
@@ -23,6 +10,8 @@ export type Product = {
   short: string;
   size: string;
   price: number;
+  /** The printed MRP, if higher than the price: shown crossed out. Leave it out if there is none. */
+  mrp?: number;
   image: { src: string; width: number; height: number };
   /** Height next to the tallest bottle (100), so the range stands at true-ish scale. */
   height: number;
@@ -35,7 +24,6 @@ export type Product = {
   use: string;
   note?: string;
   photos: { src: string; alt: string; width: number; height: number }[];
-  props: Prop[];
 };
 
 export const HAIR_OIL_INGREDIENTS = [
@@ -50,7 +38,7 @@ export const products: Product[] = [
     name: "Seabuckthorn Ashwagandha Juice",
     short: "Ashwagandha juice",
     size: "300 ml",
-    price: 899,
+    price: 999, // the MRP, given by the client
     image: { src: "/products/seabuckthorn-ashwagandha-juice.webp", width: 409, height: 1700 },
     height: 100,
     tint: "#FBE8D3",
@@ -62,11 +50,6 @@ export const products: Product[] = [
       { src: "/photos/seabuckthorn-splash.jpg", alt: "Seabuckthorn ashwagandha juice bottle with fresh seabuckthorn berries", width: 1200, height: 2125 },
       { src: "/photos/juice-window.jpg", alt: "Seabuckthorn ashwagandha juice bottle beside its gold-lidded carton", width: 1024, height: 1280 },
     ],
-    props: [
-      { src: "/props/cluster.webp", left: 8, top: 0, width: 34, rotate: 0, float: 0 },
-      { src: "/props/berry1.webp", left: 72, top: 24, width: 11, rotate: 18, float: 5.2 },
-      { src: "/props/berry1.webp", left: 19, top: 38, width: 7, rotate: -64, float: 6.4, wideOnly: true },
-    ],
   },
   {
     slug: "shilajit-drops",
@@ -74,6 +57,7 @@ export const products: Product[] = [
     short: "Shilajit drops",
     size: "30 ml",
     price: 999,
+    mrp: 1199, // PLACEHOLDER: use the MRP printed on the pack
     image: { src: "/products/shilajit-drops.webp", width: 397, height: 1132 },
     height: 62,
     tint: "#EADFCB",
@@ -82,11 +66,6 @@ export const products: Product[] = [
     contains: ["Himalayan shilajit"],
     use: "Measure with the dropper in the cap. The serving size is on the carton.",
     photos: [{ src: "/photos/drops-swirl.jpg", alt: "Shilajit drops bottle with a ribbon of dark shilajit", width: 1200, height: 2125 }],
-    props: [
-      { src: "/props/drop1.webp", left: 14, top: 30, width: 12, rotate: 0, float: 5.6 },
-      { src: "/props/drop1.webp", left: 74, top: 44, width: 8, rotate: 40, float: 6.6 },
-      { src: "/props/drop1.webp", left: 66, top: 16, width: 4.5, rotate: 90, float: 4.8, wideOnly: true },
-    ],
   },
   {
     slug: "shilajit-gummies",
@@ -94,6 +73,7 @@ export const products: Product[] = [
     short: "Shilajit gummies",
     size: "60 gummies",
     price: 899,
+    mrp: 1099, // PLACEHOLDER: use the MRP printed on the pack
     image: { src: "/products/shilajit-gummies.webp", width: 693, height: 757 },
     height: 44,
     tint: "#EADFCB",
@@ -105,11 +85,37 @@ export const products: Product[] = [
       { src: "/photos/gummies-burst.jpg", alt: "Shilajit gummies leaping out of the open jar", width: 1200, height: 2125 },
       { src: "/photos/gummies-box.jpg", alt: "Shilajit gummies jar in its black and gold box", width: 1280, height: 1280 },
     ],
-    props: [
-      { src: "/props/gummy1.webp", left: 20, top: 28, width: 15, rotate: -6, float: 5.4 },
-      { src: "/props/gummy3.webp", left: 62, top: 20, width: 13, rotate: 10, float: 6.2 },
-      { src: "/props/gummy2.webp", left: 44, top: 9, width: 10, rotate: 0, float: 4.9, wideOnly: true },
-    ],
+  },
+  {
+    slug: "seabuckthorn-juice",
+    name: "Seabuckthorn Juice",
+    short: "Seabuckthorn juice",
+    size: "300 ml",
+    price: 899, // the MRP, given by the client
+    image: { src: "/products/seabuckthorn-juice.webp", width: 409, height: 1700 },
+    height: 100,
+    tint: "#FBE8D3",
+    line: "Sharp, bright orange berries on their own.",
+    about: "Seabuckthorn is a small, sour, bright orange berry. This is the plain juice, without ashwagandha or honey.",
+    contains: ["Seabuckthorn"],
+    use: "Shake the bottle, then pour against the marks on its side. The serving size is on the carton.",
+    photos: [],
+  },
+  {
+    slug: "seabuckthorn-honey-juice",
+    name: "Seabuckthorn with Honey Juice",
+    short: "Seabuckthorn honey juice",
+    size: "300 ml",
+    price: 939, // the MRP, given by the client
+    image: { src: "/products/seabuckthorn-honey-juice.webp", width: 409, height: 1700 },
+    height: 100,
+    tint: "#FBECC8",
+    line: "Sharp orange berries, softened with honey.",
+    about: "Seabuckthorn is a small, sour, bright orange berry. Here it is paired with honey, for a rounder taste.",
+    contains: ["Seabuckthorn", "Honey"],
+    use: "Shake the bottle, then pour against the marks on its side. The serving size is on the carton.",
+    note: "Contains honey, so not for babies under one.",
+    photos: [],
   },
   {
     slug: "hair-oil",
@@ -117,6 +123,7 @@ export const products: Product[] = [
     short: "Hair oil",
     size: "100 ml",
     price: 699,
+    mrp: 849, // PLACEHOLDER: use the MRP printed on the pack
     image: { src: "/products/hair-oil.webp", width: 419, height: 1200 },
     height: 66,
     tint: "#DAE8DE",
@@ -128,11 +135,6 @@ export const products: Product[] = [
     photos: [
       { src: "/photos/hair-oil-swirl.jpg", alt: "Hair oil bottle wrapped in a ribbon of golden oil", width: 1200, height: 2125 },
       { src: "/photos/hair-oil-box.jpg", alt: "Hair oil with its green and gold box and ingredient card", width: 1599, height: 1066 },
-    ],
-    props: [
-      { src: "/props/leaf.webp", left: 68, top: 20, width: 14, rotate: 8, float: 5.8 },
-      { src: "/props/leaf.webp", left: 15, top: 50, width: 11, rotate: -96, float: 6.8 },
-      { src: "/props/leaf.webp", left: 26, top: 16, width: 6.5, rotate: 60, float: 5, wideOnly: true },
     ],
   },
 ];

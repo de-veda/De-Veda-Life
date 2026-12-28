@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import AddToBag from "@/components/AddToBag";
+import { AddToBagWide } from "@/components/AddToBag";
 import { bag, useBag } from "@/lib/bag";
 import { inr } from "@/lib/format";
 import { bySlug } from "@/lib/products";
@@ -15,14 +15,14 @@ export default function BuyBox({ slug }: { slug: string }) {
 
   return (
     <div className="mt-6">
-      <p className="text-3xl font-semibold tabular-nums">
-        {inr(p.price)} <span className="text-lg font-normal text-stone">for {p.size}</span>
+      <p className="bold text-3xl font-semibold tabular-nums">
+        {inr(p.price)} <span className="text-lg font-normal text-stone max-sm:text-white/70">for {p.size}</span>
       </p>
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <AddToBag product={p} />
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <AddToBagWide product={p} />
         <button
           type="button"
-          className="btn btn-line"
+          className="btn btn-line max-sm:border-white/80 max-sm:text-white"
           onClick={() => {
             if (!qtyOf(slug)) bag.add(slug);
             router.push("/checkout");
@@ -31,7 +31,7 @@ export default function BuyBox({ slug }: { slug: string }) {
           Buy now
         </button>
       </div>
-      <p className="mt-4 text-[0.9375rem] text-stone">{free ? "Delivery is free with this in your bag." : `Delivery ${inr(shop.deliveryFee)}, or free over ${inr(shop.freeDeliveryOver)}.`} Pay by UPI, card or cash.</p>
+      <p className="mt-4 text-[0.9375rem] text-stone max-sm:text-white/70">{free ? "Delivery is free with this in your bag." : `Delivery ${inr(shop.deliveryFee)}, or free from ${inr(shop.freeDeliveryOver)}.`} Pay by UPI, card or cash.</p>
     </div>
   );
 }

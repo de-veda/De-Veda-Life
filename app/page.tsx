@@ -1,19 +1,24 @@
-import HairOil from "@/components/HairOil";
+import Film from "@/components/Film";
 import Hero from "@/components/Hero";
-import Juice from "@/components/Juice";
-import Questions from "@/components/Questions";
+import HeroFilm from "@/components/HeroFilm";
+import HowToUse from "@/components/HowToUse";
+import Ingredients from "@/components/Ingredients";
 import Range from "@/components/Range";
-import Shilajit from "@/components/Shilajit";
+import Reviews from "@/components/Reviews";
 
 export default function Home() {
   return (
     <>
-      <Hero />
+      {/* phones open on the film, wider screens on the slideshow */}
+      <HeroFilm />
+      <div className="hidden sm:block">
+        <Hero />
+      </div>
+      <Ingredients />
       <Range />
-      <Juice />
-      <Shilajit />
-      <HairOil />
-      <Questions />
+      <Film />
+      <HowToUse />
+      <Reviews />
     </>
   );
 }

@@ -8,7 +8,7 @@ export const shop = {
   description: "Seabuckthorn juice, Himalayan shilajit and a hair oil of thirty Ayurvedic ingredients.",
 
   /** Orders at or above this amount are delivered free (₹). */
-  freeDeliveryOver: 999,
+  freeDeliveryOver: 699,
   /** Delivery charge below that amount (₹). */
   deliveryFee: 60,
   /** Most of one product in a single order. */

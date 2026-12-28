@@ -6,7 +6,7 @@ export default function NotFound() {
       <h1 className="h2">This page isn&apos;t here</h1>
       <p className="mt-4 max-w-[44ch] text-lg text-stone">The link may be old or mistyped. Everything we make is on one page.</p>
       <Link href="/#range" className="btn btn-leaf mt-8">
-        See the range
+        See our products
       </Link>
     </div>
   );

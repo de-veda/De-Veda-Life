@@ -53,7 +53,7 @@ export default function PaySheet({ method, total, onPaid, onClose }: { method: "
     }, 2600);
   };
 
-  const field = "h-12 w-full rounded-xl border border-line bg-shell px-4 tabular-nums text-stone";
+  const field = "h-12 w-full rounded-xl max-sm:rounded-none border border-line bg-shell px-4 tabular-nums text-stone";
   return (
     <dialog
       ref={dialog}
@@ -65,8 +65,8 @@ export default function PaySheet({ method, total, onPaid, onClose }: { method: "
     >
       <div className="px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-5">
         <div className="flex items-start justify-between gap-4">
-          <h2 id="pay-title" className="font-display text-3xl">
-            Pay <span className="font-sans text-[1.625rem] font-semibold tabular-nums">{inr(total)}</span>
+          <h2 id="pay-title" className="shout font-display text-3xl max-sm:[--shout:2.25rem]">
+            Pay <span className="bold font-sans max-sm:text-[2.25rem] text-[1.625rem] font-semibold tabular-nums">{inr(total)}</span>
           </h2>
           {stage.at !== "done" && (
             <button type="button" onClick={() => dialog.current?.close()} aria-label="Cancel payment" className="-mr-2 -mt-1 grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-shell">
@@ -114,7 +114,7 @@ export default function PaySheet({ method, total, onPaid, onClose }: { method: "
                     spellCheck={false}
                     aria-invalid={!!upiError}
                     aria-describedby={upiError ? "upi-error" : undefined}
-                    className={`h-12 min-w-0 flex-1 rounded-xl border bg-white px-4 outline-none placeholder:text-stone/60 focus:border-leaf ${upiError ? "border-alert" : "border-ink/25"}`}
+                    className={`h-12 min-w-0 flex-1 rounded-xl max-sm:rounded-none border bg-white px-4 outline-none placeholder:text-stone/60 focus:border-leaf ${upiError ? "border-alert" : "border-ink/25"}`}
                   />
                   <button type="submit" className="btn btn-leaf">
                     Pay
@@ -165,7 +165,7 @@ export default function PaySheet({ method, total, onPaid, onClose }: { method: "
                 {stage.at === "waiting" && <path d="M32 4a28 28 0 0 1 28 28" fill="none" stroke="#0F4A36" strokeWidth="4" strokeLinecap="round" />}
                 {stage.at === "done" && <path d="M22 33l7 7 13-15" fill="none" stroke="#FAFAF8" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" className="[animation:tick_420ms_ease-out_120ms_both]" style={{ strokeDasharray: 30 }} />}
               </svg>
-              <p className="mt-5 text-lg font-semibold">{stage.at === "done" ? "Payment received" : shown === "card" ? "Checking with your bank" : "Waiting for your approval"}</p>
+              <p className="bold mt-5 text-lg font-semibold max-sm:text-xl">{stage.at === "done" ? "Payment received" : shown === "card" ? "Checking with your bank" : "Waiting for your approval"}</p>
               <p className="mt-1 max-w-[30ch] text-stone">{stage.at === "done" ? "Placing your order now." : shown === "card" ? "This takes a few seconds." : `Open ${stage.via.includes("@") ? "your UPI app" : stage.via} and approve ${inr(total)}.`}</p>
             </div>
           )}

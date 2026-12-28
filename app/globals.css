@@ -30,6 +30,9 @@
     outline: 2px solid #0f4a36;
     outline-offset: 3px;
   }
+  .on-colour :focus-visible {
+    outline-color: #fff4e0;
+  }
   .on-leaf :focus-visible {
     outline-color: #fafaf8;
   }
@@ -67,6 +70,28 @@
   -webkit-mask: url("/brand/emblem.png") center / contain no-repeat;
 }
 
+/* The header logo: the tree sways from its roots, as if in a light breeze. */
+.logo-tree {
+  background: linear-gradient(170deg, var(--tree-top, #c89a48), var(--tree-low, #96691f)); /* deeper gold on light pages, paler over pictures */
+  transform-origin: 50% 100%;
+  animation: logo-breeze 6s ease-in-out infinite;
+}
+@keyframes logo-breeze {
+  0%,
+  100% {
+    transform: skewX(0);
+  }
+  30% {
+    transform: skewX(-5deg);
+  }
+  50% {
+    transform: skewX(1.5deg);
+  }
+  72% {
+    transform: skewX(-3deg);
+  }
+}
+
 /* Soft contact shadow, so cut-out products stand on something. */
 .standing::after {
   content: "";
@@ -80,29 +105,24 @@
   z-index: -1;
 }
 
-/* ───────── The measure: the marked strip on the juice bottle, laid flat ───────── */
+/* Free-delivery line in the bag */
 .measure {
-  position: relative;
-  height: 1.125rem;
+  height: 0.25rem;
   border-radius: 999px;
   overflow: hidden;
-  background: #e6e9e3;
+  background: #dce0d9;
 }
 .measure > span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: 0 999px 999px 0;
-  background: linear-gradient(180deg, #ff9a3c, #f07a13 45%, #d9620a);
-  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0f4a36;
+  transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.measure::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  /* a short mark every tenth, a long one at each half */
-  background:
-    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(22, 32, 27, 0.32) calc(10% - 1px) 10%) 0 0 / 100% 38% no-repeat,
-    linear-gradient(90deg, transparent calc(50% - 1px), rgba(22, 32, 27, 0.4) calc(50% - 1px) 50%, transparent 50%) 0 0 / 100% 66% no-repeat;
+
+/* Hero: text stays readable on every set, its own colour deepened behind the words. */
+.shade {
+  background: linear-gradient(90deg, rgba(var(--deep), 0.66), rgba(var(--deep), 0.42) 30%, rgba(var(--deep), 0) 60%);
 }
 
 /* ───────── Dialogs: the bag and the payment sheet ───────── */
@@ -190,42 +210,39 @@ dialog.sheet[open]::backdrop {
     transform: translateY(0.6rem);
   }
 }
-@keyframes disc {
+/* Hero: a new world is drawn across the old one, which slips away underneath. */
+@keyframes wipe {
   from {
-    transform: scale(0.7);
-    opacity: 0;
-  }
-}
-@keyframes stand {
-  from {
-    transform: translateY(14%) rotate(7deg);
-    opacity: 0;
-  }
-}
-@keyframes sway {
-  from {
-    transform: rotate(-1.3deg);
+    clip-path: inset(0 0 0 100%);
   }
   to {
-    transform: rotate(1.3deg);
+    clip-path: inset(0 0 0 0);
   }
 }
-@keyframes bob {
-  from {
-    transform: translateY(-6%) rotate(-4deg);
-  }
+@keyframes slip {
   to {
-    transform: translateY(6%) rotate(4deg);
+    transform: translateX(-14%);
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* The strip above the header, and the ingredients row */
+@keyframes pass {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
   }
 }
 @keyframes turn {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes slide-up {
-  from {
-    transform: translateY(120%);
   }
 }
 @keyframes tick {
@@ -249,4 +266,69 @@ dialog.sheet[open]::backdrop {
   .still {
     animation: none !important;
   }
+}
+
+/* ───────── Phones: every section speaks like the hero ───────── */
+@media (max-width: 639.98px) {
+  body {
+    font-family: var(--font-albert), system-ui, sans-serif;
+  }
+  .shout {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: var(--shout, 4rem);
+    font-weight: 800;
+    font-stretch: 88%;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .bold {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 700;
+    font-stretch: 90%;
+    letter-spacing: -0.01em;
+  }
+  /* the hero's low green and gold light, on black */
+  .glow {
+    color: #fff;
+    background: radial-gradient(60% 9rem at 22% 100%, rgba(20, 110, 76, 0.75), transparent), radial-gradient(60% 8rem at 82% 100%, rgba(205, 140, 40, 0.55), transparent), #0b0d0c;
+  }
+}
+
+/* The footer only leaves room under itself while the checkout bar is showing. */
+body:has([data-bag-bar]) .foot {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Phones: the shared pieces of the shop pages, in the same voice */
+@media (max-width: 639.98px) {
+  .h2 {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: 2.875rem;
+    font-weight: 800;
+    font-stretch: 88%;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .btn {
+    border-radius: 0;
+    font-weight: 700;
+  }
+  dialog.sheet {
+    border-radius: 0;
+  }
+  /* a black title band, edge to edge, running up behind nothing but the header line */
+  .band {
+    margin-inline: -1.25rem;
+    padding: 2rem 1.25rem 1.75rem;
+  }
+}
+
+/* iPhones in Low Power Mode draw their own play button on videos that may not autoplay. */
+video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import Logo from "@/components/Logo";
 import { products } from "@/lib/products";
 import { shop } from "@/lib/shop";
+
+const link = "text-paper/80 transition-colors hover:text-foil";
 
 export default function Footer() {
   const c = shop.contact;
@@ -13,46 +14,69 @@ export default function Footer() {
   ].filter(Boolean) as { label: string; href: string }[];
 
   return (
-    <footer className="border-t border-line">
-      <div className="wrap grid gap-10 pb-36 pt-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
-        <div>
-          <Logo className="text-leaf" />
-          <p className="mt-5 max-w-[42ch] text-[0.9375rem] leading-relaxed text-stone">
-            These are Ayurvedic wellness products, not medicines. If you are pregnant, nursing or taking medication, ask your doctor before you start.
-          </p>
+    <footer className="on-leaf bg-leaf text-paper">
+      <div className="foot wrap pb-5 pt-10 lg:pt-14">
+        <div className="flex flex-col items-center text-center">
+          <Link href="/" aria-label="Dé Veda, home" className="flex flex-col items-center">
+            <span aria-hidden className="emblem h-20 w-[5.65rem] text-foil lg:h-24 lg:w-[6.8rem]" />
+            <span aria-hidden className="shout mt-3 font-display text-[1.75rem] leading-none tracking-[0.08em] lg:text-[2.125rem]">
+              DÉ VEDA
+            </span>
+          </Link>
+          <p className="bold mt-3 font-display text-base text-foil lg:text-lg">{shop.tagline}</p>
         </div>
-        <nav aria-label="Products">
-          <ul className="space-y-2.5 text-[0.9375rem]">
-            {products.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/products/${p.slug}`} className="link decoration-transparent">
-                  {p.name}
+
+        <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-7 border-t border-paper/15 pt-7 text-[0.9375rem] sm:grid-cols-3 lg:mt-10 lg:pt-9">
+          <nav aria-labelledby="f-products">
+            <h2 id="f-products" className="bold font-display text-lg">
+              Products
+            </h2>
+            <ul className="mt-3 space-y-2.5">
+              {products.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/products/${p.slug}`} className={link}>
+                    {p.short}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-labelledby="f-help">
+            <h2 id="f-help" className="bold font-display text-lg">
+              Help
+            </h2>
+            <ul className="mt-3 space-y-2.5">
+              <li>
+                <Link href="/story" className={link}>
+                  Our story
                 </Link>
               </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Help">
-          <ul className="space-y-2.5 text-[0.9375rem]">
-            <li>
-              <Link href="/orders" className="link decoration-transparent">
-                Your orders
-              </Link>
-            </li>
-            <li>
-              <Link href="/#questions" className="link decoration-transparent">
-                Paying and delivery
-              </Link>
-            </li>
-            {contact.map((x) => (
-              <li key={x.href}>
-                <a href={x.href} className="link decoration-transparent">
-                  {x.label}
-                </a>
+              <li>
+                <Link href="/orders" className={link}>
+                  Your orders
+                </Link>
               </li>
-            ))}
-          </ul>
-        </nav>
+              <li>
+                <Link href="/#how-to-use" className={link}>
+                  How to use
+                </Link>
+              </li>
+              {contact.map((x) => (
+                <li key={x.href}>
+                  <a href={x.href} className={link}>
+                    {x.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="col-span-2 sm:col-span-1">
+            <h2 className="bold font-display text-lg">Good to know</h2>
+            <p className="mt-3 text-pretty leading-relaxed text-paper/80">These are wellness products, not medicines. If you are pregnant, nursing or on medication, ask your doctor first.</p>
+          </div>
+        </div>
+
+        <p className="mt-6 text-center text-[0.8125rem] text-paper/60">© {new Date().getFullYear()} Dé Veda</p>
       </div>
     </footer>
   );
