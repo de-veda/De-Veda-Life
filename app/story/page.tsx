@@ -24,7 +24,7 @@ export default function StoryPage() {
           <h1 className="shout font-display text-5xl leading-[1.05] text-leaf [--shout:4.25rem] max-sm:text-white lg:text-[4.25rem]">
             Strong things grow slowly.
           </h1>
-          <p className="mt-4 max-w-md text-lg leading-snug text-stone max-sm:text-white/85">So do strong people. Meet the two behind DÉ VEDA, and what keeps them going.</p>
+          <p className="mt-4 max-w-md text-lg leading-snug text-stone max-sm:text-white/85">So do strong people. Meet the two behind DÉ VEDA.</p>
         </div>
       </section>
 
@@ -32,34 +32,18 @@ export default function StoryPage() {
         <People />
       </div>
 
-      {/* what they are building it on */}
-      <section className="bg-shell sm:bg-paper">
-        <div className="wrap grid gap-7 pb-12 sm:grid-cols-2 sm:items-center sm:gap-14 sm:py-20 lg:gap-20">
-          <div className="relative aspect-[5/4] overflow-hidden max-sm:-mx-5 sm:rounded-[2rem]">
-            <Image src="/story/berries.jpg" alt="Hands picking orange seabuckthorn berries at sunrise" fill sizes="(max-width: 639px) 100vw, 50vw" className="object-cover object-[50%_30%]" />
-          </div>
-          <div>
-            <h2 className="shout text-balance font-display text-3xl leading-tight text-leaf [--shout:2.75rem] max-sm:text-ink lg:text-[2.75rem]">Nature did it first.</h2>
-            <p className="mt-4 max-w-lg text-pretty text-[1.0625rem] leading-relaxed text-stone">
-              High in the Himalayas, where the air is thin and the winters are long, seabuckthorn still covers its thorny branches in bright orange berries. That is the spirit of DÉ VEDA: old Ayurvedic knowledge, tough mountain ingredients, and a small daily habit that keeps you going.
-            </p>
-          </div>
+      <section className="wrap grid gap-7 pb-12 sm:grid-cols-2 sm:items-center sm:gap-14 sm:py-20 lg:gap-20">
+        <div className="relative aspect-[5/4] overflow-hidden max-sm:-mx-5 sm:rounded-[2rem]">
+          <Image src="/story/berries.jpg" alt="Hands picking orange seabuckthorn berries at sunrise" fill sizes="(max-width: 639px) 100vw, 50vw" className="object-cover object-[50%_30%]" />
         </div>
-      </section>
-
-      <section className="wrap border-t border-line py-12 sm:py-20">
-        <div className="max-w-2xl sm:mx-auto">
+        <div>
           <h2 className="shout font-display text-3xl leading-tight text-leaf [--shout:2.75rem] max-sm:text-ink lg:text-[2.75rem]">What is DÉ VEDA?</h2>
-          <div className="mt-4 space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-stone">
+          <div className="mt-4 max-w-lg space-y-4 text-pretty text-[1.0625rem] leading-relaxed text-stone">
             <p>
-              DÉ VEDA is an Ayurvedic wellness and hair care brand in India. You may also see it written as De Veda, Deveda or De Veda Life. This is our official website, devedalife.com.
+              An Ayurvedic wellness and hair care brand in India: <Link href="/products" className="link">seabuckthorn juices</Link>, <Link href="/products/shilajit-drops" className="link">shilajit drops</Link>, <Link href="/products/shilajit-gummies" className="link">shilajit gummies</Link> and a{" "}
+              <Link href="/products/hair-oil" className="link">hair oil</Link> of thirty ingredients.
             </p>
-            <p>
-              Our range is small: <Link href="/products/seabuckthorn-ashwagandha-juice" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">seabuckthorn ashwagandha juice</Link>, <Link href="/products/seabuckthorn-juice" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">plain seabuckthorn juice</Link>, one{" "}
-              <Link href="/products/seabuckthorn-honey-juice" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">with honey</Link>, <Link href="/products/shilajit-drops" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">shilajit drops</Link>, <Link href="/products/shilajit-gummies" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">shilajit gummies</Link> and a{" "}
-              <Link href="/products/hair-oil" className="underline decoration-ink/25 underline-offset-4 hover:decoration-ink">hair oil</Link> of thirty ingredients.
-            </p>
-            <p>We tell you what is in each one and how to use it, in plain words. They are wellness products, not medicines.</p>
+            <p>You may also see us written as De Veda, Deveda or De Veda Life. This is our official website.</p>
           </div>
         </div>
       </section>
@@ -72,7 +56,6 @@ export default function StoryPage() {
           <br />
           Rise.
         </h2>
-        <p className="mt-5 max-w-md text-pretty text-lg leading-snug text-white/80 sm:mx-auto">You don’t need a perfect day to begin. You need one good habit, and the patience to keep it tomorrow.</p>
         <Link href="/#range" className="btn mt-8 bg-white text-ink max-sm:w-full">
           Shop now
         </Link>
