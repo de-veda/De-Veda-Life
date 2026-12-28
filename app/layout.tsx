@@ -8,7 +8,7 @@ import Header from "@/components/Header";
 import Menu from "@/components/Menu";
 import ScrollLine from "@/components/ScrollLine";
 import Strip from "@/components/Strip";
-import { SITE } from "@/lib/seo";
+import { CARD, SITE } from "@/lib/seo";
 import { shop } from "@/lib/shop";
 
 // Marcellus carries the same flared Roman capitals as the packs; Figtree does the reading.
@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   title: { default: "DÉ VEDA", template: "%s | DÉ VEDA" },
   description: shop.description,
   applicationName: shop.name,
+  openGraph: { siteName: shop.name, locale: "en_IN", type: "website", images: [CARD] },
+  twitter: { card: "summary_large_image", images: [CARD.url] },
   robots: { "max-image-preview": "large", "max-snippet": -1 }, // pages are indexable unless they say otherwise
   verification: { ...(shop.verify.google && { google: shop.verify.google }), ...(shop.verify.bing && { other: { "msvalidate.01": shop.verify.bing } }) },
 };

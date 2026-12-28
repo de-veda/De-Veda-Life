@@ -9,7 +9,8 @@ export const abs = (path: string) => new URL(path, SITE).toString();
 /** How people type the name. Google reads these from the structured data; keep them out of ordinary copy. */
 const ALSO_KNOWN_AS = ["De Veda", "Deveda", "De Veda Life", "Deveda Life", "DÉ VEDA Life"];
 
-const CARD = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: `${shop.name}: ${shop.tagline}` };
+/** The picture shown when a link is shared on WhatsApp and elsewhere. Use a new file name when it changes: apps remember the old one. */
+export const CARD = { url: "/brand/de-veda-products.jpg", width: 1200, height: 630, alt: `The six ${shop.name} products: three seabuckthorn juices, shilajit drops, shilajit gummies and hair oil` };
 /** The wide studio pictures make the best link previews; the two newer juices have none yet. */
 const WIDE = ["seabuckthorn-ashwagandha-juice", "shilajit-drops", "shilajit-gummies", "hair-oil"];
 export const cardFor = (p: Product) => (WIDE.includes(p.slug) ? { url: `/hero/${p.slug}.jpg`, width: 1536, height: 1024, alt: `${shop.name} ${p.name}` } : CARD);
