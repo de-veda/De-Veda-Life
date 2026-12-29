@@ -24,7 +24,7 @@ export default function Home() {
       <link rel="preload" as="image" href="/video/hero-phone-16.webp" media="(max-width: 639.98px)" fetchPriority="high" />
       {/* the one heading for both heroes, whose big line is a slogan */}
       <h1 className="sr-only">DÉ VEDA: Ayurvedic juice, shilajit and hair oil</h1>
-      {/* phones open on the film, wider screens on the slideshow */}
+      {/* phones open on the film, wider screens on the slideshow (components/HeroWide.tsx is ready for a wide film) */}
       <HeroFilm />
       <div className="hidden sm:block">
         <Hero />

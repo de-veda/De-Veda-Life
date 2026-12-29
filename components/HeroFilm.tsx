@@ -1,49 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import Sources from "@/components/Sources";
+import { useHeroFilm } from "@/lib/hero-film";
 
 /** The phone hero: one film from the berry to the people who use it, filling the screen behind the header. */
 export default function HeroFilm() {
-  const film = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const el = film.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return el.pause();
-    if (!el.paused && el.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) setPlaying(true); // it started before this ran
-    el.muted = true; // React leaves this off the first HTML, and phones only autoplay muted video
-    // iPhones in Low Power Mode refuse to autoplay and draw a play button on the video. The film stays
-    // invisible over its still until it really plays (onPlaying), and the first tap anywhere starts it.
-    let seen = false; // never true on wide screens, where this section is hidden and the film is not loaded
-    const play = () => {
-      if (!seen || !el.paused || document.hidden) return;
-      if (el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) el.load(); // opened wide, then made phone-sized
-      el.play().catch(() => {});
-    };
-    const io = new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting;
-      if (seen) play();
-      else el.pause();
-    });
-    io.observe(el);
-    document.addEventListener("touchend", play, { passive: true });
-    document.addEventListener("click", play);
-    document.addEventListener("visibilitychange", play); // coming back from another app or tab
-    return () => {
-      io.disconnect();
-      document.removeEventListener("touchend", play);
-      document.removeEventListener("click", play);
-      document.removeEventListener("visibilitychange", play);
-    };
-  }, []);
+  const { film, playing, onPlaying } = useHeroFilm();
 
   return (
     <section aria-label="DÉ VEDA" className="on-leaf relative isolate flex h-[calc(100svh-2.375rem)] max-h-[54rem] min-h-[30rem] flex-col justify-end overflow-hidden bg-[#141A1C] text-white sm:hidden">
       <div aria-hidden className="absolute inset-0 -z-20 bg-[url(/video/hero-phone-16.webp)] bg-cover bg-center" />
-      <video ref={film} onPlaying={() => setPlaying(true)} autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className={`absolute inset-0 -z-20 h-full w-full object-cover ${playing ? "" : "opacity-0"}`}>
+      <video ref={film} onPlaying={onPlaying} autoPlay muted loop playsInline preload="auto" aria-hidden tabIndex={-1} className={`absolute inset-0 -z-20 h-full w-full object-cover ${playing ? "" : "opacity-0"}`}>
         <Sources name="hero-phone-16" media="(max-width: 639.98px)" />
       </video>
       {/* dark where the header and words sit, with a low green and gold glow along the bottom */}

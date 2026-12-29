@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CartPill } from "@/components/AddToBag";
 import { inr } from "@/lib/format";
+import Packs from "@/components/Packs";
 import { products, type Product } from "@/lib/products";
 
 type Piece = { src: string; w: number; h: number; left: number; width: number; rotate?: number; front?: boolean };
@@ -83,6 +84,7 @@ export default function Range({ as: Heading = "h2" }: { as?: "h1" | "h2" }) {
           <ProductCard key={p.slug} p={p} />
         ))}
       </ul>
+      <Packs />
     </section>
   );
 }

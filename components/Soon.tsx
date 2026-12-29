@@ -28,8 +28,10 @@ export default function Soon() {
         <button type="button" onClick={close} aria-label="Close" className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center rounded-full">
           <X size={20} aria-hidden />
         </button>
-        <div className="isolate flex h-56 items-end justify-center pb-5 pt-6" style={{ background: `radial-gradient(70% 70% at 50% 45%, rgba(255,255,255,.8), transparent), ${p?.tint ?? "#DAE8DE"}` }}>
-          {p ? (
+        <div className="relative isolate flex h-56 items-end justify-center pb-5 pt-6" style={{ background: `radial-gradient(70% 70% at 50% 45%, rgba(255,255,255,.8), transparent), ${p?.tint ?? "#DAE8DE"}` }}>
+          {p?.cover ? (
+            <Image key={p.slug} src={p.image.src} alt="" fill sizes="(max-width: 639px) 100vw, 400px" className="object-cover object-[50%_80%]" />
+          ) : p ? (
             <span className="standing relative block" style={{ height: `${Math.max(66, p.height)}%`, aspectRatio: `${p.image.width} / ${p.image.height}` }}>
               <Image key={p.slug} src={p.image.src} alt="" fill sizes="180px" className="object-contain" />
             </span>

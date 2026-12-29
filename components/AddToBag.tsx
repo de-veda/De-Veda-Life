@@ -52,7 +52,7 @@ export default function AddToBag({ product, className = "", onLeaf = false }: Pr
 }
 
 /** The full-width version, for the product page. */
-export function AddToBagWide({ product, className = "" }: Props) {
+export function AddToBagWide({ product, className = "", onLeaf = false }: Props) {
   const qty = useBag().qtyOf(product.slug);
   const box = useRef<HTMLDivElement>(null);
   const refocus = useRef<"plus" | "add" | null>(null);
@@ -60,7 +60,7 @@ export function AddToBagWide({ product, className = "" }: Props) {
     if (refocus.current) box.current?.querySelector<HTMLButtonElement>(`[data-k=${refocus.current}]`)?.focus({ preventScroll: true });
     refocus.current = null;
   }, [qty]);
-  const step = "grid h-full w-12 shrink-0 place-items-center rounded-full max-sm:rounded-none transition-colors sm:hover:bg-shell disabled:opacity-35";
+  const step = "grid h-full w-12 shrink-0 place-items-center rounded-full max-sm:rounded-none transition-colors disabled:opacity-35" + (onLeaf ? " sm:hover:bg-white/10" : " sm:hover:bg-shell");
   return (
     <div ref={box} className={className}>
       {qty === 0 ? (
@@ -72,12 +72,12 @@ export function AddToBagWide({ product, className = "" }: Props) {
             refocus.current = "plus";
             bag.add(product.slug);
           }}
-          className="btn btn-leaf w-full max-sm:bg-white max-sm:text-ink max-sm:hover:bg-white"
+          className={`btn w-full ${onLeaf ? "bg-white text-ink hover:bg-cream" : "btn-leaf max-sm:bg-white max-sm:text-ink max-sm:hover:bg-white"}`}
         >
           <Plus size={18} strokeWidth={2.2} aria-hidden /> Bag
         </button>
       ) : (
-        <div role="group" aria-label={`${product.name} in your bag`} className="flex h-12 w-full items-center justify-between rounded-full max-sm:rounded-none border border-leaf max-sm:border-white">
+        <div role="group" aria-label={`${product.name} in your bag`} className={`flex h-12 w-full items-center justify-between rounded-full max-sm:rounded-none border max-sm:border-white ${onLeaf ? "border-white" : "border-leaf"}`}>
           <button
             type="button"
             aria-label="One less"

@@ -14,7 +14,11 @@ export type Product = {
   priceConfirmed?: true;
   /** The printed MRP, if higher than the price: shown crossed out. Leave it out if there is none. */
   mrp?: number;
+  /** For packs: what the same products cost when bought one by one. */
+  apart?: number;
   image: { src: string; width: number; height: number };
+  /** For packs: a finished picture, shown edge to edge instead of the cut-out. */
+  cover?: true;
   /** Height next to the tallest bottle (100), so the range stands at true-ish scale. */
   height: number;
   /** Soft panel colour behind the cut-out product. */
@@ -152,5 +156,53 @@ export const products: Product[] = [
   },
 ];
 
-export const bySlug = (slug: string) => products.find((p) => p.slug === slug);
-export const isSlug = (slug: string) => products.some((p) => p.slug === slug);
+/*
+ * PACKS. Several products together for less. The price works itself out from the products above, so a new price there
+ * changes the pack too. PACK_OFF is the discount in percent.
+ */
+export const PACK_OFF = 10;
+
+const packed = (slugs: string[]) => {
+  const inside = products.filter((p) => slugs.includes(p.slug));
+  const apart = inside.reduce((sum, p) => sum + p.price, 0);
+  return { apart, price: Math.round((apart * (100 - PACK_OFF)) / 100), size: `${inside.length} products`, contains: inside.map((p) => `${p.name} (${p.size})`) };
+};
+
+export const packs: Product[] = [
+  {
+    slug: "the-rise-pack",
+    name: "The Rise Pack",
+    short: "Rise Pack",
+    ...packed(["seabuckthorn-ashwagandha-juice", "shilajit-gummies", "hair-oil"]),
+    image: { src: "/products/the-rise-pack.webp", width: 1258, height: 1470 },
+    height: 92,
+    tint: "#EBDDC2",
+    line: "One to pour, one to chew, one to massage in.",
+    about: "Our ashwagandha juice, shilajit gummies and hair oil together, for less than buying them one by one.",
+    use: "Shake the juice and pour it against the marks on the bottle. Have two gummies a day. Massage a little oil into the scalp, then wash as usual. The serving sizes are on the cartons.",
+    note: "The oil is for hair and scalp only.",
+    seo: { title: "The Rise Pack: Juice, Shilajit Gummies & Hair Oil | DÉ VEDA", description: "The Rise Pack by DÉ VEDA: seabuckthorn ashwagandha juice, shilajit gummies and hair oil together, for 10% less than buying them one by one." },
+    photos: [],
+  },
+  {
+    slug: "the-whole-tree-pack",
+    name: "The Whole Tree Pack",
+    short: "Whole Tree Pack",
+    ...packed(products.map((p) => p.slug)),
+    image: { src: "/photos/all-six.jpg", width: 1536, height: 1024 },
+    cover: true,
+    height: 60,
+    tint: "#E4CFB0",
+    line: "All six. Everything we make, in one go.",
+    about: "All three seabuckthorn juices, the shilajit drops, the shilajit gummies and the hair oil, for less than buying them one by one.",
+    use: "Each product has its serving size on its own carton. Start with the ones you like and keep the rest closed until you need them.",
+    note: "The drops and the gummies are both shilajit, so have one or the other on any day, not both. One of the juices contains honey, so it is not for babies under one. The oil is for hair and scalp only.",
+    seo: { title: "The Whole Tree Pack: All Six DÉ VEDA Products", description: "All six DÉ VEDA products in one pack: three seabuckthorn juices, shilajit drops, shilajit gummies and hair oil, for 10% less than one by one." },
+    photos: [],
+  },
+];
+
+/** Everything that can go in the bag. */
+const all = [...products, ...packs];
+export const bySlug = (slug: string) => all.find((p) => p.slug === slug);
+export const isSlug = (slug: string) => all.some((p) => p.slug === slug);

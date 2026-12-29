@@ -5,14 +5,17 @@ import { notFound } from "next/navigation";
 import BuyBox from "@/components/BuyBox";
 import JsonLd from "@/components/JsonLd";
 import { ProductCard } from "@/components/Range";
-import { bySlug, products } from "@/lib/products";
+import { bySlug, packs, products } from "@/lib/products";
 import { breadcrumbs, cardFor, pageMeta, productData } from "@/lib/seo";
 import shots from "@/lib/shots.json";
 
 type Params = { params: Promise<{ slug: string }> };
 
+/** Lamplight behind the packs. */
+const GOLD = "radial-gradient(62% 58% at 50% 56%, #E6C27C, #A87A33 34%, #3A2A12 68%, #0B0D0C)";
+
 export const dynamicParams = false;
-export const generateStaticParams = () => products.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => [...products, ...packs].map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = bySlug((await params).slug);
@@ -27,7 +30,7 @@ export default async function ProductPage({ params }: Params) {
   const long = p.contains.length > 4;
   const alt = `DÉ VEDA ${p.name}, ${p.size}`;
   const shot = (shots as Record<string, { src: string; blur: string }>)[p.slug]; // the studio picture, for phones
-  const big = getImageProps({ src: p.image.src, alt, fill: true, sizes: "(min-width: 1024px) 360px, 60vw" }).props;
+  const big = getImageProps({ src: p.image.src, alt, fill: true, sizes: p.cover ? "(min-width: 1024px) 85vw, 130vw" : p.apart ? "(min-width: 1024px) 540px, 80vw" : "(min-width: 1024px) 360px, 60vw" }).props;
 
   return (
     <>
@@ -37,7 +40,7 @@ export default async function ProductPage({ params }: Params) {
       <link rel="preload" as="image" imageSrcSet={big.srcSet} imageSizes={big.sizes} media="(min-width: 640px)" fetchPriority="high" />
       <div className="wrap grid gap-x-14 gap-y-8 pt-2 max-sm:gap-y-0 max-sm:pt-0 lg:grid-cols-12 lg:pt-6">
         {/* phones: the studio photo edge to edge, up behind the header; it melts into the black panel below */}
-        <div className="relative -mx-5 h-[27rem] overflow-hidden sm:hidden" style={{ background: "radial-gradient(70% 55% at 50% 45%, #F7A04A, #C9560F)" }}>
+        <div className={`relative -mx-5 overflow-hidden sm:hidden ${p.cover ? "h-[20rem]" : "h-[27rem]"}`} style={{ background: p.apart ? GOLD : "radial-gradient(70% 55% at 50% 45%, #F7A04A, #C9560F)" }}>
           {shot ? (
             <>
               {/* its colours are part of the page itself, so something is there from the first moment */}
@@ -48,16 +51,22 @@ export default async function ProductPage({ params }: Params) {
                 <img src={shot.src} alt={alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-right" />
               </picture>
             </>
+          ) : p.cover ? (
+            <Image src={p.image.src} alt={alt} fill priority sizes="(max-width: 639px) 125vw, 1px" className="object-cover object-[50%_100%]" />
           ) : (
-            <Image src={p.image.src} alt={alt} width={p.image.width} height={p.image.height} priority sizes="(max-width: 639px) 30vw, 1px" className="absolute bottom-10 left-1/2 h-[20rem] w-auto -translate-x-1/2" />
+            <Image src={p.image.src} alt={alt} width={p.image.width} height={p.image.height} priority sizes={p.apart ? "(max-width: 639px) 75vw, 1px" : "(max-width: 639px) 30vw, 1px"} className="absolute bottom-10 left-1/2 h-[20rem] w-auto -translate-x-1/2" />
           )}
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.5),transparent_24%,transparent_80%,#0B0D0C)]" />
         </div>
         <div className="max-sm:hidden lg:col-span-7">
-          <div className="isolate flex h-[25rem] items-end justify-center rounded-[1.25rem] pb-10 pt-8 sm:h-[34rem] sm:rounded-[2rem] lg:h-[40rem] lg:pb-14" style={{ background: p.tint }}>
-            <span className="standing relative block" style={{ height: `${Math.max(56, p.height)}%`, aspectRatio: `${p.image.width} / ${p.image.height}` }}>
-              <Image src={p.image.src} alt={alt} fill sizes="(min-width: 1024px) 360px, 60vw" className="object-contain" />
-            </span>
+          <div className="relative isolate flex h-[25rem] items-end justify-center overflow-hidden rounded-[1.25rem] pb-10 pt-8 sm:h-[34rem] sm:rounded-[2rem] lg:h-[40rem] lg:pb-14" style={{ background: p.tint }}>
+            {p.cover ? (
+              <Image src={p.image.src} alt={alt} fill sizes={big.sizes} className="object-cover" />
+            ) : (
+              <span className="standing relative block" style={{ height: `${Math.max(56, p.height)}%`, aspectRatio: `${p.image.width} / ${p.image.height}` }}>
+                <Image src={p.image.src} alt={alt} fill sizes={big.sizes} className="object-contain" />
+              </span>
+            )}
           </div>
         </div>
 

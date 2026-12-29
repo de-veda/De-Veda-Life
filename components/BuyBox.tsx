@@ -18,6 +18,11 @@ export default function BuyBox({ slug }: { slug: string }) {
       <p className="bold text-3xl font-semibold tabular-nums">
         {inr(p.price)} <span className="text-lg font-normal text-stone max-sm:text-white/70">for {p.size}</span>
       </p>
+      {p.apart && (
+        <p className="mt-1 text-[0.9375rem] text-stone max-sm:text-white/70">
+          <s>{inr(p.apart)}</s> one by one. <span className="font-semibold text-leaf max-sm:text-foil">You save {inr(p.apart - p.price)}.</span>
+        </p>
+      )}
       <div className="mt-6 grid grid-cols-2 gap-3">
         <AddToBagWide product={p} />
         <button

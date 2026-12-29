@@ -38,7 +38,7 @@ export default function BagSheet() {
               {lines.map(({ product: p, qty }) => (
                 <li key={p.slug} className="flex gap-4 py-5">
                   <Link href={`/products/${p.slug}`} onClick={closeBag} tabIndex={-1} aria-hidden className="flex h-24 w-20 shrink-0 items-end justify-center rounded-2xl max-sm:rounded-none pb-2" style={{ background: p.tint }}>
-                    <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="80px" className="w-auto" style={{ height: `${Math.max(56, p.height * 0.84)}%` }} />
+                    <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="80px" className="w-auto max-w-full object-contain" style={{ height: `${Math.max(56, p.height * 0.84)}%` }} />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">

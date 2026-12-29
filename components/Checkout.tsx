@@ -129,7 +129,7 @@ export default function Checkout() {
         {lines.map(({ product: p, qty }) => (
           <li key={p.slug} className="flex items-center gap-4">
             <span className="flex h-16 w-14 shrink-0 items-end justify-center rounded-xl max-sm:rounded-none pb-1.5" style={{ background: p.tint }}>
-              <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="56px" className="w-auto" style={{ height: `${Math.max(56, p.height * 0.86)}%` }} />
+              <Image src={p.image.src} alt="" width={p.image.width} height={p.image.height} sizes="56px" className="w-auto max-w-full object-contain" style={{ height: `${Math.max(56, p.height * 0.86)}%` }} />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[0.9375rem] font-medium leading-snug">{p.name}</span>
