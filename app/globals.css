@@ -333,6 +333,26 @@ dialog.sheet[open]::backdrop {
   }
 }
 
+/* Portraits on the story page: black and white, turning to colour as they reach the middle of the screen.
+   Browsers that cannot tie this to the scroll simply show them in colour. */
+@keyframes wake {
+  from {
+    filter: grayscale(1);
+  }
+  to {
+    filter: grayscale(0);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wake {
+      animation: wake linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+}
+
 /* ───────── Phones: every section speaks like the hero ───────── */
 @media (max-width: 639.98px) {
   body {
