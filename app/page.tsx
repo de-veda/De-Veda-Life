@@ -6,6 +6,7 @@ import Ingredients from "@/components/Ingredients";
 import JsonLd from "@/components/JsonLd";
 import Range from "@/components/Range";
 import Reviews from "@/components/Reviews";
+import Team from "@/components/Team";
 import { organization, pageMeta, website } from "@/lib/seo";
 import { shop } from "@/lib/shop";
 
@@ -33,6 +34,7 @@ export default function Home() {
       <Film />
       <HowToUse />
       <Reviews />
+      <Team />
     </>
   );
 }
