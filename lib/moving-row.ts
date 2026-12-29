@@ -26,6 +26,7 @@ export function useMovingRow(n: number) {
         const inner = c.firstElementChild as HTMLElement;
         inner.style.transform = `scale(${1 - away * 0.14})`;
         inner.style.opacity = String(1 - away * 0.45);
+        inner.style.setProperty("--away", away.toFixed(2)); // 0 in the middle, 1 at the sides: for a card's own effects
       }
     };
     /** Step back to the same card in the middle set, where nothing looks different. */

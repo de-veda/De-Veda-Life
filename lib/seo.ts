@@ -31,10 +31,10 @@ export function pageMeta({ title, description, path, image = CARD }: { title: st
  * Checkout and order pages are left out on purpose: they are marked noindex.
  */
 export const PAGES: { path: string; updated: string; images?: string[] }[] = [
-  { path: "/", updated: "2026-12-28" },
+  { path: "/", updated: "2026-12-29" },
   { path: "/products", updated: "2026-12-28" },
   ...products.map((p) => ({ path: `/products/${p.slug}`, updated: "2026-12-28", images: [p.image.src, ...p.photos.map((x) => x.src)] })),
-  { path: "/story", updated: "2026-12-28", images: ["/story/mountain.jpg", "/story/berries.jpg"] },
+  { path: "/story", updated: "2026-12-29", images: ["/story/berries.jpg"] },
 ];
 
 /* ───────── Structured data (JSON-LD). Only facts that are also on the page. ───────── */
