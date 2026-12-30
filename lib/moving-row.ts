@@ -7,7 +7,7 @@ export const COPIES = 5; // the row repeats, so it never reaches an end
 
 /**
  * A row of cards that moves along one at a time: whichever is in the middle grows, the rest sit back.
- * Give the list this ref, and draw its `n` cards COPIES times. Used by the reviews and the team.
+ * Give the list this ref, and draw its `n` cards COPIES times. Used by the reviews.
  */
 export function useMovingRow(n: number) {
   const row = useRef<HTMLUListElement>(null);
@@ -26,7 +26,6 @@ export function useMovingRow(n: number) {
         const inner = c.firstElementChild as HTMLElement;
         inner.style.transform = `scale(${1 - away * 0.14})`;
         inner.style.opacity = String(1 - away * 0.45);
-        inner.style.setProperty("--away", away.toFixed(2)); // 0 in the middle, 1 at the sides: for a card's own effects
       }
     };
     /** Step back to the same card in the middle set, where nothing looks different. */
